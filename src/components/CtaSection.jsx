@@ -30,12 +30,12 @@ export default function CtaSection({
             <div className="cta-actions">
               {href ? (
                 <a className="btn btn-gold btn-lg" href={href} target="_blank" rel="noopener noreferrer">
-                  Schedule a consultation
+                  Schedule a Consultation
                   <Icon name="external" />
                 </a>
               ) : (
                 <Link className="btn btn-gold btn-lg" to={to}>
-                  Schedule a consultation
+                  Schedule a Consultation
                   <Icon name="arrow" />
                 </Link>
               )}

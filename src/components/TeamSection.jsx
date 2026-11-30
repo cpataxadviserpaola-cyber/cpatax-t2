@@ -45,7 +45,7 @@ export default function TeamSection({ id, soft = false, showAboutLink = false })
           </SectionHead>
           {showAboutLink && (
             <Link className="btn btn-outline" to="/about">
-              About our firm
+              About Our Firm
               <Icon name="arrow" />
             </Link>
           )}
@@ -77,7 +77,7 @@ export default function TeamSection({ id, soft = false, showAboutLink = false })
             <div className="spotlight-actions">
               <PersonAction action={founder.action} className="btn btn-gold" />
               <button className="btn btn-ghost-light" type="button" aria-haspopup="dialog" onClick={(event) => openBio(founder, event)}>
-                Read full bio
+                Read Full Bio
               </button>
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function TeamSection({ id, soft = false, showAboutLink = false })
               <h3>{person.name}</h3>
               <p className="member-role">{person.role}</p>
               <button className="member-more" type="button" aria-haspopup="dialog" onClick={(event) => openBio(person, event)}>
-                Read bio<span className="sr-only"> of {person.name}</span>
+                Read Bio<span className="sr-only"> of {person.name}</span>
                 <Icon name="arrow" />
               </button>
             </li>
@@ -118,7 +118,7 @@ export default function TeamSection({ id, soft = false, showAboutLink = false })
                   <h3>{person.name}</h3>
                   <p className="member-role">{person.role}</p>
                   <button className="member-more" type="button" aria-haspopup="dialog" onClick={(event) => openBio(person, event)}>
-                    Read bio<span className="sr-only"> of {person.name}</span>
+                    Read Bio<span className="sr-only"> of {person.name}</span>
                     <Icon name="arrow" />
                   </button>
                 </li>

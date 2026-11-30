@@ -62,7 +62,7 @@ export default function TaxSeason() {
                 </span>
                 <h3>{destination.title}</h3>
                 <p>{destination.text}</p>
-                <span className="tool-link">Explore this page</span>
+                <span className="tool-link">Explore This Page</span>
               </Link>
             ))}
           </div>

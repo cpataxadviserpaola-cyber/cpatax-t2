@@ -13,7 +13,7 @@ export default function Layout() {
     <>
       <ScrollManager />
       <PageSeo />
-      <a className="skip-link" href="#main">Skip to main content</a>
+      <a className="skip-link" href="#main">Skip to Main Content</a>
       <Header />
       <main id="main">
         {/* A page's code (every page but Home) downloads the first time it's opened; until then

@@ -72,10 +72,10 @@ export default function GuideArticle({
               </nav>
             )}
             <Link className="link-arrow" to={topic.to}>
-              More on {topic.title.toLowerCase()} <Icon name="arrow" />
+              More on {topic.title} <Icon name="arrow" />
             </Link>
             <Link className="link-arrow" to="/contact">
-              Ask about your situation <Icon name="arrow" />
+              Ask About Your Situation <Icon name="arrow" />
             </Link>
           </aside>
 

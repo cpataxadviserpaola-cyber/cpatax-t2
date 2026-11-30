@@ -61,7 +61,7 @@ export default function NewsletterForm() {
           onChange={(event) => setEmail(event.target.value)}
         />
         <button className="btn btn-gold" type="submit" disabled={sending}>
-          {sending ? 'Signing up…' : 'Subscribe'}
+          {sending ? 'Signing Up…' : 'Subscribe'}
           <Icon name="arrow" />
         </button>
       </div>

@@ -42,7 +42,7 @@ export default function GuideTopic({ category: categoryId, title, groups, childr
             </h2>
             <p>Practical, unbiased information to help you reach your financial goals.</p>
             <Link className="link-arrow" to="/contact">
-              Ask about your situation <Icon name="arrow" />
+              Ask About Your Situation <Icon name="arrow" />
             </Link>
           </div>
           <GuideGroups groups={groups} />
@@ -58,7 +58,7 @@ export default function GuideTopic({ category: categoryId, title, groups, childr
             <GuideGroups groups={[{ items: others }]} wide />
             <p className="section-action reveal">
               <Link className="btn btn-outline" to="/guides">
-                All guides
+                All Guides
                 <Icon name="arrow" />
               </Link>
             </p>

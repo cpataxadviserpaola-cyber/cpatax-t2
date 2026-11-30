@@ -22,7 +22,7 @@ export default function ClientPortalTutorial() {
           <p className="section-action reveal">
             <a className="btn btn-primary btn-lg" href={links.portal} target="_blank" rel="noopener noreferrer">
               <Icon name="lock" />
-              Log in to the client portal
+              Log In to the Client Portal
             </a>
           </p>
         </div>

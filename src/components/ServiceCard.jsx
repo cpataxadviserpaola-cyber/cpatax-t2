@@ -29,7 +29,7 @@ export default function ServiceCard({ service, id, showIncluded = false }) {
       )}
       {!service.hideLearnMore && (
         <span className="svc-card-more">
-          Learn more
+          Learn More
           <Icon name="arrow" />
         </span>
       )}

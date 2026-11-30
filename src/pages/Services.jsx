@@ -37,7 +37,7 @@ export default function Services() {
         title={<>We're on <em>Your Side</em></>}
         actions={
           <a className="btn btn-primary btn-lg" href={links.schedule} target="_blank" rel="noopener noreferrer">
-            Schedule a consultation
+            Schedule a Consultation
             <Icon name="external" />
           </a>
         }
@@ -79,7 +79,7 @@ export default function Services() {
                 <h2>{category.label}</h2>
                 <p>{categoryIntro[category.id].text}</p>
                 <Link className="link-arrow" to="/contact">
-                  Ask which fits you <Icon name="arrow" />
+                  Ask Which Fits You <Icon name="arrow" />
                 </Link>
               </div>
               <div className={`svc-cards reveal${items.length === 1 ? ' is-single' : ''}`}>
@@ -137,7 +137,7 @@ export default function Services() {
               <Icon name="trend" />
               <p>Tax strategy and long-term planning, working together.</p>
               <Link className="btn btn-primary" to="/financial-planning">
-                Explore financial planning
+                Explore Financial Planning
                 <Icon name="arrow" />
               </Link>
             </div>

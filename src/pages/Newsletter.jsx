@@ -372,13 +372,13 @@ export default function Newsletter() {
             <Contents label="Feature articles" articles={featureArticles} />
             <Contents label="Tax tips" articles={taxTips} />
             <Link className="link-arrow" to="#due-dates">
-              Upcoming tax due dates <Icon name="arrow" />
+              Upcoming Tax Due Dates <Icon name="arrow" />
             </Link>
             <Link className="link-arrow" to="#subscribe">
-              Get it by email <Icon name="arrow" />
+              Get It by Email <Icon name="arrow" />
             </Link>
             <Link className="link-arrow" to="/contact">
-              Ask about your situation <Icon name="arrow" />
+              Ask About Your Situation <Icon name="arrow" />
             </Link>
           </aside>
 

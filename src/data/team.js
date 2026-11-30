@@ -49,7 +49,7 @@ export const team = [
       'Outside of work, Kari enjoys spending time with her husband and daughter, coaching youth softball, and creating meals to share with family and friends.',
     ],
     focus: ['Accurate, compliant returns', 'Income, deduction & credit review'],
-    action: { label: 'Contact our team', href: '/contact' },
+    action: { label: 'Contact Our Team', href: '/contact' },
   },
   {
     id: 'annie-johnson',
@@ -67,7 +67,7 @@ export const team = [
       'Known for her collaborative approach, Annie works closely with both clients and the team to support strong financial foundations and long-term success.',
     ],
     focus: ['Account reconciliation', 'Financial reports', 'Organized, up-to-date books'],
-    action: { label: 'Discuss your books', href: '/contact?service=accounting' },
+    action: { label: 'Discuss Your Books', href: '/contact?service=accounting' },
   },
   {
     id: 'adriana-pabon',
@@ -84,7 +84,7 @@ export const team = [
       'During the off-season, Adriana works with Yellow Oak Financial Planning, supporting financial planning processes, and she is committed to continuous learning as tax laws evolve.',
     ],
     focus: ['Tax preparation & compliance', 'Organization & review', 'Financial planning support'],
-    action: { label: 'Contact our team', href: '/contact' },
+    action: { label: 'Contact Our Team', href: '/contact' },
   },
   {
     id: 'john-willson',

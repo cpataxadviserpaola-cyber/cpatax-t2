@@ -6,9 +6,9 @@ import { menuServices } from '../data/navigation.js';
 import { industries } from '../data/industries.js';
 
 const clientTools = [
-  { href: links.portal, label: 'Client portal login', icon: 'lock' },
-  { href: links.payment, label: 'Pay my fee', icon: 'card' },
-  { href: links.schedule, label: 'Schedule an appointment', icon: 'calendar' },
+  { href: links.portal, label: 'Client Portal Login', icon: 'lock' },
+  { href: links.payment, label: 'Pay My Fee', icon: 'card' },
+  { href: links.schedule, label: 'Schedule an Appointment', icon: 'calendar' },
 ];
 
 export default function Footer() {

@@ -17,7 +17,7 @@ const slides = [
     photo: 'client-meeting',
     title: 'Trusted Tax and Accounting Support to Help You Save More and Grow.',
     line: ['South Carolina Licensed CPA Firm', 'Helping Clients Across the U.S.'],
-    action: { href: links.schedule, label: 'Speak with our CPA' },
+    action: { href: links.schedule, label: 'Speak with Our CPA' },
   },
   {
     label: 'Growth',

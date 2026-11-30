@@ -98,7 +98,7 @@ export default function IndustryPage({ id, banner, sections }) {
           <div className="section-head-row">
             <SectionHead eyebrow="Industries" title={<>Other Industries <em>We Serve</em></>} />
             <Link className="btn btn-outline" to="/industries">
-              All industries
+              All Industries
               <Icon name="arrow" />
             </Link>
           </div>

@@ -47,7 +47,7 @@ export default function FaqSection({ title, lead, faqs, contactLink = '/contact'
               {site.phone.display}
             </a>
             <Link className="btn btn-primary" to={contactLink}>
-              Send a message
+              Send a Message
               <Icon name="arrow" />
             </Link>
           </div>

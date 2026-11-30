@@ -13,11 +13,11 @@ export default function NotFound() {
           <p className="lead">The page may have moved or no longer exists.</p>
           <div className="not-found-actions">
             <Link className="btn btn-primary btn-lg" to="/">
-              Back to home
+              Back to Home
               <Icon name="arrow" />
             </Link>
             <Link className="btn btn-outline btn-lg" to="/contact">
-              Contact us
+              Contact Us
             </Link>
           </div>
         </div>

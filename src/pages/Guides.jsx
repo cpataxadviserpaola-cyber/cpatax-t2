@@ -44,7 +44,7 @@ export default function Guides() {
               <h2>{category.title}</h2>
               <p>{category.text}</p>
               <Link className="link-arrow" to="/contact">
-                Ask about your situation <Icon name="arrow" />
+                Ask About Your Situation <Icon name="arrow" />
               </Link>
             </div>
             <GuideGroups groups={category.groups} />

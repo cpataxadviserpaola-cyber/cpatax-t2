@@ -130,13 +130,13 @@ export default function Header() {
             <li>
               <a href={links.payment} target="_blank" rel="noopener noreferrer">
                 <Icon name="card" />
-                Pay my fee
+                Pay My Fee
               </a>
             </li>
             <li>
               <a href={links.portal} target="_blank" rel="noopener noreferrer">
                 <Icon name="lock" />
-                Client portal
+                Client Portal
               </a>
             </li>
             <li>
@@ -160,11 +160,11 @@ export default function Header() {
               </a>
               <a href={links.portal} target="_blank" rel="noopener noreferrer">
                 <Icon name="lock" />
-                Client portal
+                Client Portal
               </a>
               <a href={links.payment} target="_blank" rel="noopener noreferrer">
                 <Icon name="card" />
-                Pay my fee
+                Pay My Fee
               </a>
             </div>
           </div>

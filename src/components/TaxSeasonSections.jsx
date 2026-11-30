@@ -13,21 +13,21 @@ const tools = [
     title: 'Client Portal Login',
     text: 'Upload documents, sign forms electronically, and message our team securely.',
     href: links.portal,
-    label: 'Log in to the portal',
+    label: 'Log In to the Portal',
   },
   {
     icon: 'card',
     title: 'Pay My Fee',
     text: 'Pay your invoice online through our secure payment page.',
     href: links.payment,
-    label: 'Make a payment',
+    label: 'Make a Payment',
   },
   {
     icon: 'calendar',
     title: 'Schedule an Appointment',
     text: 'Book a consultation at a time that works for you.',
     href: links.schedule,
-    label: 'Book a time',
+    label: 'Book a Time',
   },
   {
     icon: 'file-check',
@@ -48,7 +48,7 @@ const tools = [
     title: 'Your IRS Account',
     text: 'See your balance, payment history, and tax records with the IRS.',
     href: links.irsAccount,
-    label: 'IRS online account',
+    label: 'IRS Online Account',
   },
   {
     icon: 'target',
@@ -62,7 +62,7 @@ const tools = [
     title: '2026 Pricing Guide',
     text: 'Our current fees for individual and business tax preparation, in one PDF.',
     href: asset(links.pricingGuide),
-    label: 'Download the guide',
+    label: 'Download the Guide',
   },
 ];
 
@@ -109,7 +109,7 @@ export function ClientPortalContent() {
       <p className="section-action reveal">
         <a className="btn btn-primary btn-lg" href={links.portal} target="_blank" rel="noopener noreferrer">
           <Icon name="lock" />
-          Log in to the client portal
+          Log In to the Client Portal
         </a>
       </p>
     </>

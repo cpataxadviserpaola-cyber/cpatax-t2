@@ -15,7 +15,7 @@ export default function ServicesDirectory() {
             your business succeed.
           </SectionHead>
           <Link className="btn btn-outline" to="/services">
-            View all services
+            View All Services
             <Icon name="arrow" />
           </Link>
         </div>
@@ -58,7 +58,7 @@ export default function ServicesDirectory() {
               Tell us about your business and we'll recommend the right approach.
             </p>
             <Link className="btn btn-gold" to="/contact">
-              Ask our team
+              Ask Our Team
               <Icon name="arrow" />
             </Link>
           </li>

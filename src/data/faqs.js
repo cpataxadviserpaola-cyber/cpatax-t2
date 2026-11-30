@@ -22,7 +22,7 @@ export const faqs = [
   },
   {
     question: 'How can I pay my invoice?',
-    answer: 'You can pay online through our secure payment page. Use the "Pay my fee" link at the top of any page or in the Tax Tool Box on our Tax Season page.',
+    answer: 'You can pay online through our secure payment page. Use the "Pay My Fee" link at the top of any page or in the Tax Tool Box on our Tax Season page.',
   },
   {
     question: 'Do you help clients with international tax matters?',

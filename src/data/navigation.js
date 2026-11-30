@@ -12,9 +12,16 @@ import { industries } from './industries.js';
 // in a line, for more links than fit on one. `foot` adds a link to the whole section (`all`),
 // with an optional line of `text` and an `action` link.
 
-const service = (id, label) => {
+// A link to a service's page. With `section`, it goes to one block of the page instead (the
+// block's `id` in services.js), with its own icon and line of text.
+const service = (id, label, section) => {
   const item = findService(id);
-  return { label, to: servicePath(item), icon: item.icon, text: item.tagline };
+  return {
+    label,
+    to: section ? `${servicePath(item)}#${section.id}` : servicePath(item),
+    icon: section?.icon ?? item.icon,
+    text: section?.text ?? item.tagline,
+  };
 };
 
 // The services in the header's Services menu, by column and group, and in the footer's Services
@@ -35,7 +42,16 @@ const menuServiceColumns = [
       label: 'Individual',
       items: [
         service('individual', 'Individual Tax Preparation'),
-        service('individual-planning', 'Tax Projection'),
+        service('individual-planning', 'Tax Projection', {
+          id: 'tax-projection',
+          icon: 'calculator',
+          text: 'Know where you stand before tax season',
+        }),
+        service('individual-planning', 'Tax Strategies', {
+          id: 'tax-strategies',
+          icon: 'target',
+          text: 'Make informed decisions to manage your taxes',
+        }),
       ],
     },
   ],
@@ -63,7 +79,7 @@ export const mainNav = [
     label: 'About',
     to: '/about',
     panel: true,
-    foot: { all: { to: '/about', label: 'About us' } },
+    foot: { all: { to: '/about', label: 'About Us' } },
     columns: [
       [
         {
@@ -85,7 +101,7 @@ export const mainNav = [
     foot: {
       text: 'Not sure which service fits?',
       action: { to: '/contact', label: 'Ask our team' },
-      all: { to: '/services', label: 'All services' },
+      all: { to: '/services', label: 'All Services' },
     },
   },
   {
@@ -93,7 +109,7 @@ export const mainNav = [
     label: 'Tax Season',
     to: '/tax-season',
     panel: true,
-    foot: { all: { to: '/tax-season', label: 'Tax season overview' } },
+    foot: { all: { to: '/tax-season', label: 'Tax Season Overview' } },
     columns: [
       [
         {
@@ -121,7 +137,7 @@ export const mainNav = [
     label: 'Resources',
     to: '/resources',
     panel: true,
-    foot: { all: { to: '/resources', label: 'All resources' } },
+    foot: { all: { to: '/resources', label: 'All Resources' } },
     columns: [
       [
         {
@@ -148,11 +164,22 @@ export const mainNav = [
     to: '/industries',
     compact: true,
     panel: true,
-    columns: [[{ items: industryLinks.slice(0, half) }], [{ items: industryLinks.slice(half) }]],
+    // Industry Specialty goes to its section of the Industries page, after the industries.
+    columns: [
+      [{ items: industryLinks.slice(0, half) }],
+      [
+        {
+          items: [
+            ...industryLinks.slice(half),
+            { label: 'Industry Specialty', to: '/industries#industry-specialty', icon: 'award', text: 'The businesses we focus on' },
+          ],
+        },
+      ],
+    ],
     foot: {
       text: "Don't see your industry?",
       action: { to: '/contact', label: 'Ask our team' },
-      all: { to: '/industries', label: 'All industries' },
+      all: { to: '/industries', label: 'All Industries' },
     },
   },
   { id: 'contact', label: 'Contact', to: '/contact' },

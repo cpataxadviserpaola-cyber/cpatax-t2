@@ -25,7 +25,7 @@ export default function About() {
         }
         actions={
           <Link className="btn btn-primary btn-lg" to="#story">
-            Learn more
+            Learn More
             <Icon name="arrow" />
           </Link>
         }
@@ -112,7 +112,7 @@ export default function About() {
         text="Find out how a trusted advisor can help you become more organized, efficient, and confident in your direction."
         secondary={
           <Link className="btn btn-ghost-light btn-lg" to="/services">
-            Our services
+            Our Services
             <Icon name="arrow" />
           </Link>
         }

@@ -33,7 +33,7 @@ export default function FinancialPlanning() {
         title={<>Personalized Financial Guidance <em>Beyond Tax Season</em></>}
         actions={
           <a className="btn btn-primary btn-lg" href={links.financialPlanning} target="_blank" rel="noopener noreferrer">
-            Build my financial plan
+            Build My Financial Plan
             <Icon name="external" />
           </a>
         }

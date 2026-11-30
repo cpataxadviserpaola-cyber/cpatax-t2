@@ -59,7 +59,7 @@ export const allServices = [
       'Tax strategy service',
       'Financial Statements',
     ],
-    cta: 'Discuss your business taxes',
+    cta: 'Discuss Your Business Taxes',
     sections: [
       {
         eyebrow: 'Overview',
@@ -526,7 +526,7 @@ export const allServices = [
       'Monthly Book Closing & Financial Reporting',
       'Year-End Bookkeeping & Tax-Ready Records',
     ],
-    cta: 'Discuss your books',
+    cta: 'Discuss Your Books',
     sections: [
       {
         eyebrow: 'Overview',
@@ -710,7 +710,7 @@ export const allServices = [
       'Monthly, quarterly, and annual payroll tax reports',
       'Payment of third-party withholdings, such as insurance',
     ],
-    cta: 'Discuss your payroll',
+    cta: 'Discuss Your Payroll',
     overview: [
       'Payroll takes time, and mistakes can be costly. Outsourcing it means no in-house payroll staff to hire and no systems to maintain.',
       'We handle each pay run, the tax deposits and filings that come with it, and the year-end forms your employees and contractors need.',
@@ -779,7 +779,7 @@ export const allServices = [
       'Business expansion and acquisition analysis',
       'Evaluation and implementation of accounting software',
     ],
-    cta: 'Plan your next step',
+    cta: 'Plan Your Next Step',
     sections: [
       {
         title: 'Business Planning Is the Foundation of Future Success',
@@ -835,7 +835,7 @@ export const allServices = [
       'Answers to QuickBooks questions by phone or email',
       'QuickBooks Online setup',
     ],
-    cta: 'Get QuickBooks help',
+    cta: 'Get QuickBooks Help',
     sections: [
       {
         note: 'Intuit, QuickBooks, and QuickBooks ProAdvisor are registered trademarks of Intuit Inc.\nUsed with permission under the QuickBooks ProAdvisor Agreement.',
@@ -1002,19 +1002,19 @@ export const allServices = [
       'Extensions and estimated tax calculations',
       'Withholding review and adjustment',
     ],
-    cta: 'Discuss your tax return',
+    cta: 'Discuss Your Tax Return',
     sections: [
       {
         content: [
           "Preparing your own income tax return can be a task that leaves you with more questions than answers. According to a study released by the US Government's General Accounting Office, most taxpayers (77% of 71 million taxpayers) believe they benefited from using a professional tax preparer.",
           "Whether we like it or not, today's tax laws are so complicated that filing a relatively simple return can be confusing. It is just too easy to overlook deductions and credits to which you are entitled. Even if you use a computer software program, there's no substitute for the assistance of an experienced tax professional.",
+          'While AI tools can provide helpful general information, tax situations are rarely one-size-fits-all. Every financial situation is different, and you should always have an experienced tax professional review AI-generated guidance before making important tax decisions.',
+          "We don't believe every taxpayer needs professional tax preparation. If your tax situation is straightforward, you may be perfectly fine using your existing tax software. However, if you need a second opinion or want an experienced CPA to review your self-prepared return, we are happy to help.",
           "**Here's what you get...**",
           {
             list: [
-              'Your tax return will be checked and rechecked by our computer software identifying potential problems the IRS may look at more closely and reviewing the math to limit IRS contact.',
+              'Your tax return will be checked and rechecked using professional tax software to identify potential issues; the IRS may review it more closely and verify calculations. Every return is also personally reviewed by our CPA to ensure accuracy and provide the confidence of professional judgment beyond automated software checks.',
               'Your tax return can be filed electronically so you will get a refund back quicker.',
-              'Our staff will show you how to adjust your payroll withholding to get more money back each week. Why give the IRS an interest-free loan for up to 16 months?',
-              "We will show you potential deductions to limit your tax liability for next year. In addition, we will give you a sheet of commonly overlooked deductions to limit the following year's tax liability.",
             ],
           },
           { heading: 'Books a Mess? No Problem!' },
@@ -1045,48 +1045,25 @@ export const allServices = [
       'Investments that produce tax-exempt income',
       "Every tax credit and deduction you're eligible for",
     ],
-    cta: 'Plan your taxes with us',
+    cta: 'Plan Your Taxes with Us',
+    // The header menu's Tax Projection and Tax Strategies links go to these blocks by id.
     sections: [
       {
+        id: 'tax-projection',
+        title: 'Tax Projection',
         content: [
-          'Learn how to lower your taxes with these legitimate tax-saving strategies.',
-          { heading: 'Financial Guides' },
-          {
-            icon: 'book',
-            list: [
-              'Tax Saving Strategies: A Helpful Checklist',
-              'Travel and Entertainment: Maximizing the Tax Benefits',
-              'The "Nanny Tax" Rules: What to Do If You Have Household Employees',
-              'Higher Education Costs: How to Get the Best Tax Treatment',
-              'Selling Your Home: How to Minimize the Tax on the Gain',
-              'The Deductibility of Points',
-              'Annuities: How They Work and When You Should Use Them',
-              'Retirement Plan Distributions: When to Take Them',
-              'Retirement Plan Distributions: How to Take Them',
-              'Roth IRAs: How They Work and How to Use Them',
-              'Mutual Fund Taxation: How to Cut the Tax Bite',
-              'Advanced Charity Techniques: Maximizing Your Deduction',
-              'Charitable Contributions of Property: Maximizing the Deduction',
-              'Charitable Contributions: How to Give Wisely',
-            ],
-          },
-          { heading: 'Frequently Asked Questions' },
-          {
-            icon: 'help',
-            list: [
-              'Tax Saving Strategies: Frequently Asked Questions',
-              'Travel and Entertainment: Frequently Asked Questions',
-              '"Nanny Tax" Rules: Frequently Asked Questions',
-              'Tax Benefits of Higher Education: Frequently Asked Questions',
-              'Annuities: Frequently Asked Questions',
-              'Retirement Assets: Frequently Asked Questions',
-              'Mutual Funds: Frequently Asked Questions',
-              'Traditional vs Roth IRAs: Frequently Asked Questions',
-              'Recordkeeping: Frequently Asked Questions',
-              'Charitable Contributions: Frequently Asked Questions',
-              'Charitable Deductions: Frequently Asked Questions',
-            ],
-          },
+          { heading: 'Know Where You Stand Before Tax Season' },
+          'Our tax projection service helps you understand your expected tax liability based on your current income, business profits, and anticipated financial activity. We review your available financial information and projected earnings to estimate how much tax you may owe.',
+          'With a clear understanding of your potential tax obligations, you can plan your cash flow, prepare for upcoming tax payments, and avoid unexpected tax bills.',
+        ],
+      },
+      {
+        id: 'tax-strategies',
+        title: 'Tax Strategies',
+        content: [
+          { heading: 'Make Informed Decisions to Manage Your Taxes' },
+          'Once you understand your projected tax liability, the next step is identifying opportunities to manage it effectively. Our CPA evaluates your individual or business tax situation to identify appropriate tax-saving strategies based on your financial circumstances.',
+          'From reviewing eligible deductions and payroll withholdings to exploring suitable tax planning opportunities, we help you make informed decisions that align with your financial goals.',
         ],
       },
     ],
@@ -1114,7 +1091,7 @@ export const allServices = [
       'Expatriate tax services',
       'International student tax help (Form 8843)',
     ],
-    cta: 'Discuss your situation',
+    cta: 'Discuss Your Situation',
     overview: [
       'Navigating U.S. tax laws and reporting requirements can be challenging for international business owners and individuals. Our founder specializes in working with foreign individuals and nonresident aliens investing in the United States.',
       'Common situations we handle include nonresidents with U.S. rental income, U.S. citizens and green card holders living abroad, and visa holders with U.S. employment income. We serve clients in English and Spanish.',

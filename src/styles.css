@@ -3036,6 +3036,9 @@ body:has(.bio-dialog[open]) { overflow: hidden; }
 }
 
 /* ---------- Industries ---------- */
+/* The industry specialty section is just its heading and paragraph. */
+.ind-specialty { margin-bottom: 0; }
+.ind-specialty .lead { max-width: 680px; }
 .ind-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .ind-card {
   display: flex;

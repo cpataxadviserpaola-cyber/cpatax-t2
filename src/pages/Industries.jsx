@@ -50,6 +50,24 @@ export default function Industries() {
         </div>
       </section>
 
+      {/* The Industries menu's Industry Specialty link comes here. */}
+      <section className="section" id="industry-specialty">
+        <div className="container">
+          <div className="section-head center ind-specialty reveal">
+            <p className="eyebrow">Our Focus</p>
+            <h2>
+              Our Industry <em>Specialty</em>
+            </h2>
+            <p className="lead">
+              We specialize in providing accounting and tax services to professional service-based
+              businesses and specialized industries. Our focus is on businesses that offer
+              professional expertise, specialized services, or real estate-related services rather
+              than product-based, retail, or manufacturing operations.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <CtaSection
         title={<>Don't See <em>Your Industry?</em></>}
         text="We serve a broad range of business owners and professionals. Tell us about yours and we'll show you how we can help."

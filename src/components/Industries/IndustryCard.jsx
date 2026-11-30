@@ -16,7 +16,7 @@ export default function IndustryCard({ industry, id, highlighted = false, readMo
       <p>{industry.text}</p>
       {readMore && (
         <Link className="link-arrow" to={industryPath(industry)}>
-          Read more<span className="sr-only"> about {industry.title}</span> <Icon name="arrow" />
+          Read More<span className="sr-only"> about {industry.title}</span> <Icon name="arrow" />
         </Link>
       )}
     </article>

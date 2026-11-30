@@ -102,7 +102,7 @@ function ServicePage({ service }) {
                 </a>
                 <a className="btn btn-outline" href={links.schedule} target="_blank" rel="noopener noreferrer">
                   <Icon name="calendar" />
-                  Book online
+                  Book Online
                 </a>
               </div>
             </div>
@@ -115,7 +115,7 @@ function ServicePage({ service }) {
           <div className="section-head-row">
             <SectionHead eyebrow="Related services" title={<>You May <em>Also Need</em></>} />
             <Link className="btn btn-outline" to="/services">
-              View all services
+              View All Services
               <Icon name="arrow" />
             </Link>
           </div>

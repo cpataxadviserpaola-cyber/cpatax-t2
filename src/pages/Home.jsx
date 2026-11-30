@@ -19,19 +19,19 @@ const pillars = [
     icon: 'building',
     title: 'Who We Are',
     text: 'A full-service CPA firm licensed in South Carolina. We are experienced and friendly.',
-    link: { to: '/about', label: 'About our firm' },
+    link: { to: '/about', label: 'About Our Firm' },
   },
   {
     icon: 'briefcase',
     title: 'What We Do',
     text: 'Our firm provides outstanding service to our clients because of our dedication to our underlying principles.',
-    link: { to: '/services', label: 'Our services' },
+    link: { to: '/services', label: 'Our Services' },
   },
   {
     icon: 'users',
     title: 'Who We Serve',
     text: 'A broad range of services for business owners, executives, and independent professionals.',
-    link: { to: '/industries', label: 'Industries we serve' },
+    link: { to: '/industries', label: 'Industries We Serve' },
   },
 ];
 

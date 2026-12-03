@@ -1986,18 +1986,17 @@ button, input, select, textarea { font-family: inherit; }
 .spotlight-facts .icon { width: 14px; height: 14px; stroke-width: 2.75; color: var(--gold-500); }
 .spotlight-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 /* Founder portrait: the whole photo, framed beside the text, with a thin gold outline set
-   off from its edge like a mat. The frame takes the photo's own shape (800 x 1200), so
-   nothing is cropped. */
+   off from its edge like a mat. The frame takes the photo's own landscape shape (1200 x 800),
+   so nothing is cropped. */
 .spotlight-photo {
   align-self: center;
   padding: clamp(2rem, 4.5vw, 4rem) clamp(2rem, 4.5vw, 4rem) clamp(2rem, 4.5vw, 4rem) 0;
 }
 .spotlight-photo .founder-avatar {
   display: block;
-  width: clamp(230px, 24vw, 320px);
-  aspect-ratio: 2 / 3;
+  width: clamp(340px, 36vw, 540px);
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  object-position: 50% 10%;
   border-radius: 24px;
   outline: 1px solid rgb(223 190 134 / 55%);
   outline-offset: 10px;
@@ -2011,14 +2010,11 @@ button, input, select, textarea { font-family: inherit; }
   font-size: 5rem;
   color: var(--gold-300);
 }
-/* Tablets keep the portrait beside the text, a little smaller; phones put it on top. */
-@media (max-width: 900px) {
-  .spotlight-photo .founder-avatar { width: clamp(180px, 26vw, 230px); }
-}
-@media (max-width: 640px) {
+/* Tablets and phones put the wide portrait on top, so the text keeps its width. */
+@media (max-width: 960px) {
   .spotlight { grid-template-columns: 1fr; }
   .spotlight-photo { order: -1; padding: clamp(2rem, 4.5vw, 4rem) clamp(2rem, 4.5vw, 4rem) 0; }
-  .spotlight-photo .founder-avatar { width: min(100%, 240px); }
+  .spotlight-photo .founder-avatar { width: min(100%, 560px); }
 }
 @media (max-width: 520px) {
   .spotlight-actions .btn { width: 100%; }

@@ -40,7 +40,8 @@ export const team = [
     seal: '',
     role: 'Admin Assistant & Tax Preparer',
     initials: 'KN',
-    photo: null,
+    photo: '/team/kari-nab.webp',
+    avatar: '/team/kari-nab-avatar.webp',
     highlight:
       'Clients may not always see her work directly, but they benefit from it in every return prepared with care and accuracy.',
     bio: [
@@ -76,7 +77,8 @@ export const team = [
     seal: '',
     role: 'Tax Preparer',
     initials: 'AP',
-    photo: null,
+    photo: '/team/adriana-pabon.webp',
+    avatar: '/team/adriana-pabon-avatar.webp',
     highlight: 'Her structured approach helps maintain high standards in every return she supports.',
     bio: [
       'Adriana is a detail-oriented tax preparer committed to accuracy and compliance. She ensures every return is complete, organized, and aligned with current tax regulations, carefully reviewing income, deductions, and credits.',

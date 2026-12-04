@@ -35,7 +35,7 @@ export const links = {
   irsDirectPay: 'https://www.irs.gov/payments/direct-pay',
   irsAccount: 'https://www.irs.gov/payments/your-online-account',
   irsWithholding: 'https://www.irs.gov/individuals/tax-withholding-estimator',
-  pricingGuide: '/files/CPA-Tax-Adviser-Pricing-Guide-2026.pdf',
+  pricingGuide: '/files/CPA-Tax-Adviser-Pricing-Guide-2027.pdf',
   financialPlanning: 'https://www.yellowoakfp.com/',
   linkedin: 'https://www.linkedin.com/company/cpataxadviser/',
   x: 'https://x.com/paomartinez85',

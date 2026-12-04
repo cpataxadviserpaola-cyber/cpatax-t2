@@ -59,7 +59,7 @@ const tools = [
   },
   {
     icon: 'file',
-    title: '2026 Pricing Guide',
+    title: '2027 Pricing Guide',
     text: 'Our current fees for individual and business tax preparation, in one PDF.',
     href: asset(links.pricingGuide),
     label: 'Download the Guide',
@@ -94,7 +94,7 @@ export function TaxSeasonPricingContent() {
           </span>
         </p>
         <a className="btn btn-primary" href={asset(links.pricingGuide)} target="_blank" rel="noopener noreferrer">
-          CPA Tax Adviser Pricing Guide 2026
+          CPA Tax Adviser Pricing Guide 2027
           <Icon name="external" />
         </a>
       </div>

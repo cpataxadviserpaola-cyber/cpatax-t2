@@ -1911,9 +1911,9 @@ button, input, select, textarea { font-family: inherit; }
 .team-role,
 .member-role {
   margin: 0;
-  font-size: .7rem;
+  font-size: .82rem;
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--gold-700);
 }
@@ -2020,16 +2020,83 @@ button, input, select, textarea { font-family: inherit; }
   .spotlight-actions .btn { width: 100%; }
 }
 
+/* Team cards: two to a row. Each is a profile card whose portrait sits in a thin gold frame
+   (like the founder's) and rises above the card's top edge, with the text beside it. */
 .people {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: clamp(3rem, 2.5rem + 2vw, 4.5rem) 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 2.5rem + 1.5vw, 3.75rem) clamp(1.25rem, .75rem + 1.5vw, 2rem);
+  margin: clamp(4.25rem, 3.5rem + 2.5vw, 5.75rem) 0 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--line-strong);
 }
-.person { display: flex; flex-direction: column; align-items: flex-start; padding: 2.25rem 1.75rem 0 0; }
-.person + .person { padding-left: 1.75rem; border-left: 1px solid var(--line); }
+.person {
+  --lift: 1.75rem; /* how far the portrait rises above the card */
+  --pad: clamp(1.25rem, .9rem + 1vw, 1.9rem);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+  gap: var(--pad);
+  padding: 0 var(--pad) var(--pad);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(460px 280px at 100% 0%, rgb(223 190 134 / 17%), transparent 70%),
+    var(--card-bg, var(--surface));
+  transition: translate .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease);
+}
+.person:hover,
+.person:has(.member-more:focus-visible) {
+  translate: 0 -4px;
+  border-color: rgb(223 190 134 / 80%);
+  box-shadow: var(--shadow);
+}
+.person-media { display: flex; margin-top: calc(var(--lift) * -1); }
+.person-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: clamp(1.4rem, 1rem + 1vw, 2rem);
+}
+.person-body .member-role { margin-bottom: .55rem; }
+.person h3 { margin: 0 0 1.1rem; font-size: clamp(1.35rem, 1.2rem + .45vw, 1.65rem); line-height: 1.15; }
+.person-quote {
+  position: relative;
+  margin: 0 0 1.35rem;
+  padding-top: 1.15rem;
+  font-family: var(--font-display);
+  font-size: .98rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.person-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -.4rem;
+  left: -.1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--gold-500);
+}
+.person-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: 0 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+.person-focus li {
+  padding: .32rem .72rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 75%);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
 .member-avatar {
   width: 60px;
   height: 60px;
@@ -2047,12 +2114,53 @@ button, input, select, textarea { font-family: inherit; }
   font-size: 1.4rem;
   color: var(--gold-300);
 }
-.person h3 { margin: 1.35rem 0 .35rem; font-size: var(--fs-card); }
-.person .member-role { margin-bottom: 1.25rem; }
+/* A card's portrait fills the card's height, cropped around the face. --photo-zoom (photoZoom in
+   team.js) enlarges a photo taken from further away, keeping the face in place. */
+.member-photo {
+  position: relative;
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-height: clamp(250px, 20vw, 300px);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  background: var(--wine-100);
+  outline: 1px solid rgb(223 190 134 / 65%);
+  outline-offset: 6px;
+  box-shadow: 0 26px 46px -24px rgb(42 15 24 / 50%);
+}
+.member-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transform: scale(var(--photo-zoom, 1));
+  transform-origin: 50% 18%;
+  transition: transform .9s var(--ease);
+}
+.person:hover .member-photo img { transform: scale(calc(var(--photo-zoom, 1) * 1.05)); }
+/* No photo yet: the initials on a soft ivory-and-gold monogram tile. */
+.member-photo.is-monogram {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(240px 200px at 0% 0%, rgb(223 190 134 / 38%), transparent 70%),
+    radial-gradient(240px 220px at 100% 100%, rgb(94 37 54 / 10%), transparent 70%),
+    linear-gradient(160deg, var(--gold-100), var(--wine-100));
+  box-shadow: 0 26px 46px -30px rgb(42 15 24 / 35%);
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 2.4rem + 2vw, 4.25rem);
+  letter-spacing: .04em;
+  color: var(--wine-700);
+}
+/* "Read Bio", with its arrow in a wine disc. Its hit area covers the whole card. */
 .member-more {
   display: inline-flex;
   align-items: center;
-  gap: .4rem;
+  gap: .7rem;
   margin-top: auto;
   padding: 0;
   border: 0;
@@ -2063,13 +2171,44 @@ button, input, select, textarea { font-family: inherit; }
   color: var(--wine-900);
   cursor: pointer;
 }
-.member-more .icon { width: 16px; height: 16px; stroke-width: 2; transition: transform .3s var(--ease); }
-.member-more:hover { color: var(--crimson-600); }
-.member-more:hover .icon { transform: translateX(3px); }
+.member-more::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.member-more-icon {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: var(--wine-900);
+  color: #fff;
+  transition: background .3s var(--ease), translate .3s var(--ease);
+}
+.member-more .icon { width: 16px; height: 16px; stroke-width: 2.25; }
+.person:hover .member-more { color: var(--crimson-600); }
+.person:hover .member-more-icon { background: var(--crimson-600); translate: 3px 0; }
 
 .outsourced-section {
   margin-top: clamp(3.5rem, 3rem + 3vw, 5.5rem);
 }
+
+/* Outsourced team: an open row of three, split by thin rules, each with a round avatar,
+   name, role and "Read Bio" link (no card). */
+.crew {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: clamp(3rem, 2.5rem + 2vw, 4.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.crew-member { display: flex; flex-direction: column; align-items: flex-start; padding: 2.25rem 1.75rem 0 0; }
+.crew-member + .crew-member { padding-left: 1.75rem; border-left: 1px solid var(--line); }
+.crew-member h3 { margin: 1.35rem 0 .35rem; font-size: var(--fs-card); }
+.crew-member .member-role { margin-bottom: 1.25rem; }
+.crew-more { gap: .4rem; }
+.crew-more::after { content: none; }
+.crew-more .icon { stroke-width: 2; transition: transform .3s var(--ease); }
+.crew-more:hover { color: var(--crimson-600); }
+.crew-more:hover .icon { transform: translateX(3px); }
 
 .team-strip {
   display: flex;
@@ -2084,18 +2223,30 @@ button, input, select, textarea { font-family: inherit; }
 .team-strip .icon { width: 24px; height: 24px; flex-shrink: 0; color: var(--gold-700); }
 .team-strip strong { color: var(--ink); }
 
+/* Below wide desktops: one card to a row, still side by side inside. */
+@media (max-width: 1320px) {
+  .people { grid-template-columns: 1fr; }
+  .person { grid-template-columns: clamp(200px, 32%, 280px) minmax(0, 1fr); }
+}
 @media (max-width: 1024px) {
-  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .person { padding-bottom: 2.25rem; }
-  .person:nth-child(odd) { padding-left: 0; border-left: 0; }
-  .person:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .crew-member { padding-bottom: 2.25rem; }
+  .crew-member:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .crew-member:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+/* Phones: the portrait on top, the text below. */
+@media (max-width: 600px) {
+  .person { grid-template-columns: 1fr; gap: 0; }
+  .member-photo { flex: none; min-height: 0; aspect-ratio: 1; }
+  .member-photo.is-monogram { aspect-ratio: 16 / 9; }
+  .person-body { padding-top: 1.6rem; }
+  .team-strip { align-items: flex-start; }
 }
 @media (max-width: 560px) {
-  .people { grid-template-columns: 1fr; }
-  .person,
-  .person + .person { padding: 2rem 0; border-left: 0; }
-  .person + .person { border-top: 1px solid var(--line); }
-  .team-strip { align-items: flex-start; }
+  .crew { grid-template-columns: 1fr; }
+  .crew-member,
+  .crew-member + .crew-member { padding: 2rem 0; border-left: 0; }
+  .crew-member + .crew-member { border-top: 1px solid var(--line); }
 }
 
 .bio-dialog {

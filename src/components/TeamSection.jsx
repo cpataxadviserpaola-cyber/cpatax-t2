@@ -10,8 +10,9 @@ const founder = team.find((person) => person.featured);
 const coreMembers = team.filter((person) => !person.featured && !person.outsourced);
 const outsourcedMembers = team.filter((person) => person.outsourced);
 
-// Team: the founder in a dark spotlight card with her portrait, then the rest of the team
-// in an open row. "Read bio" opens the person's full bio in a modal window.
+// Team: the founder in a dark spotlight card with her portrait, then the rest of the team as
+// profile cards, two to a row, and the outsourced team in a simple open row below.
+// "Read bio" opens the person's full bio in a modal window.
 export default function TeamSection({ id, soft = false, showAboutLink = false }) {
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
@@ -88,15 +89,7 @@ export default function TeamSection({ id, soft = false, showAboutLink = false })
 
         <ul className="people reveal">
           {coreMembers.map((person) => (
-            <li className="person" key={person.id}>
-              <Avatar person={person} small />
-              <h3>{person.name}</h3>
-              <p className="member-role">{person.role}</p>
-              <button className="member-more" type="button" aria-haspopup="dialog" onClick={(event) => openBio(person, event)}>
-                Read Bio<span className="sr-only"> of {person.name}</span>
-                <Icon name="arrow" />
-              </button>
-            </li>
+            <PersonCard key={person.id} person={person} onOpen={openBio} />
           ))}
         </ul>
 
@@ -111,13 +104,14 @@ export default function TeamSection({ id, soft = false, showAboutLink = false })
               </SectionHead>
             </div>
 
-            <ul className="people reveal">
+            {/* The outsourced team keeps the simple layout: round avatar, name, role, "Read Bio". */}
+            <ul className="crew reveal">
               {outsourcedMembers.map((person) => (
-                <li className="person" key={person.id}>
+                <li className="crew-member" key={person.id}>
                   <Avatar person={person} small />
                   <h3>{person.name}</h3>
                   <p className="member-role">{person.role}</p>
-                  <button className="member-more" type="button" aria-haspopup="dialog" onClick={(event) => openBio(person, event)}>
+                  <button className="member-more crew-more" type="button" aria-haspopup="dialog" onClick={(event) => openBio(person, event)}>
                     Read Bio<span className="sr-only"> of {person.name}</span>
                     <Icon name="arrow" />
                   </button>
@@ -210,6 +204,53 @@ function PersonAction({ action, className = 'btn btn-primary' }) {
     <Link className={className} to={action.href}>
       {content}
     </Link>
+  );
+}
+
+// A team member's profile card: the portrait in a gold frame rising above the card, and beside it
+// the role, name, quote and focus areas. The whole card opens the bio (the button's hit area
+// covers it), while the button stays the one thing to tab to.
+function PersonCard({ person, onOpen }) {
+  return (
+    <li className="person">
+      <div className="person-media">
+        <Portrait person={person} />
+      </div>
+      <div className="person-body">
+        <p className="member-role">{person.role}</p>
+        <h3>{person.name}</h3>
+        <p className="person-quote">{person.highlight}</p>
+        <ul className="person-focus" aria-label={`${person.name}'s focus areas`}>
+          {person.focus.map((area) => (
+            <li key={area}>{area}</li>
+          ))}
+        </ul>
+        <button className="member-more" type="button" aria-haspopup="dialog" onClick={(event) => onOpen(person, event)}>
+          Read Bio<span className="sr-only"> of {person.name}</span>
+          <span className="member-more-icon" aria-hidden="true">
+            <Icon name="arrow" />
+          </span>
+        </button>
+      </div>
+    </li>
+  );
+}
+
+// A card's picture: the full portrait cropped around the face, zoomed in for photos taken from
+// further away (photoZoom). Without a photo, the person's initials on a wine monogram tile.
+function Portrait({ person }) {
+  if (!person.photo) {
+    return (
+      <span className="member-photo is-monogram" aria-hidden="true">
+        {person.initials}
+      </span>
+    );
+  }
+  const zoom = person.photoZoom ? { '--photo-zoom': person.photoZoom } : undefined;
+  return (
+    <span className="member-photo" style={zoom}>
+      <img src={asset(person.photo)} alt={`${person.name}, ${person.role}`} loading="lazy" decoding="async" />
+    </span>
   );
 }
 

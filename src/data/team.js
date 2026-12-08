@@ -4,7 +4,10 @@
 // credentials  shown after the name
 // seal         short credential on the portrait (leave empty for none)
 // photo        portrait in public/team/; without one, the initials are shown instead
-// avatar       square head-and-shoulders crop of the photo for the small round pictures
+//              (team cards show it large, cropped to 4:5 around the face)
+// photoZoom    optional: enlarges the photo on the team card when it was taken from further away
+//              (1.25 = 25% closer), so faces look about the same size on every card
+// avatar       square head-and-shoulders crop of the photo for the round picture in the bio window
 // highlight    a line from the person's bio, shown as a quote
 // facts        short chips on the featured card
 // bio          full bio, shown in the "Read bio" window
@@ -45,9 +48,8 @@ export const team = [
     highlight:
       'Clients may not always see her work directly, but they benefit from it in every return prepared with care and accuracy.',
     bio: [
-      'Kari is a dedicated tax preparer with a strong eye for detail and a genuine passion for getting the numbers right. She works diligently behind the scenes to ensure every return is accurate, complete, and fully compliant, carefully reviewing income, deductions, and credits.',
-      'Her organized approach and commitment to precision play a vital role in maintaining the high standards our firm is known for.',
-      'Outside of work, Kari enjoys spending time with her husband and daughter, coaching youth softball, and creating meals to share with family and friends.',
+      'Kari is an important part of the team, helping keep things organized while making sure tax returns are prepared accurately and on time. As an Admin Assistant and Tax Preparer, she handles each task with care, from reviewing financial details to checking income, deductions, and credits. She enjoys staying on top of the details and making sure everything is in order so clients can feel confident about their tax filings.',
+      'Her helpful nature, attention to detail, and dedication make her a great addition to the team.',
     ],
     focus: ['Accurate, compliant returns', 'Income, deduction & credit review'],
     action: { label: 'Contact Our Team', href: '/contact' },
@@ -78,6 +80,7 @@ export const team = [
     role: 'Tax Preparer',
     initials: 'AP',
     photo: '/team/adriana-pabon.webp',
+    photoZoom: 1.25,
     avatar: '/team/adriana-pabon-avatar.webp',
     highlight: 'Her structured approach helps maintain high standards in every return she supports.',
     bio: [

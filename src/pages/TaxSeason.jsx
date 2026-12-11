@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.jsx';
 import SectionHead from '../components/SectionHead.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import { deadlineCountdown, getUpcomingDeadlines } from '../data/deadlines.js';
+import useToday from '../hooks/useToday.js';
 
 const monthOf = (date) => date.toLocaleDateString('en-US', { month: 'short' });
 
@@ -35,7 +36,7 @@ const destinations = [
 ];
 
 export default function TaxSeason() {
-  const upcoming = getUpcomingDeadlines(4);
+  const upcoming = getUpcomingDeadlines(4, useToday());
 
   return (
     <>

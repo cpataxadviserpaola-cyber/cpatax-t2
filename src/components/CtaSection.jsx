@@ -3,6 +3,7 @@ import Icon from './Icon.jsx';
 import Ribbons from './Ribbons.jsx';
 import { site } from '../data/site.js';
 import { formatDeadlineLong, getNextDeadline } from '../data/deadlines.js';
+import useToday from '../hooks/useToday.js';
 
 // Closing call to action: the page's own message in a wine panel beside a gold panel
 // counting down to the next IRS deadline. The main button goes to `to` on this site, or to
@@ -16,7 +17,7 @@ export default function CtaSection({
   href,
   secondary,
 }) {
-  const deadline = getNextDeadline();
+  const deadline = getNextDeadline(useToday());
 
   return (
     <section className={`section section-cta${soft ? ' section-white' : ''}${compact ? ' section-cta-compact' : ''}`}>

@@ -20,22 +20,43 @@
     <!-- Google Search Console ownership check. -->
     <meta name="google-site-verification" content="jra0K385Z4tkRB1nXlBz128h23gSn0TqGoTyLAWXVFw" />
     <!-- Google Tag Manager (GTM-WL22QCPC) and Google Analytics (G-Z6H2RXPLMT), sharing one
-         dataLayer. -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WL22QCPC"></script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z6H2RXPLMT"></script>
+         dataLayer, and Microsoft Clarity (z8ed18io87).
+         Their scripts (over 300 KB) download only once the first page has been drawn and the
+         browser is idle: fetched straight away, they competed with the site's own code and
+         held up the first screen on phones by about two seconds. The site's script calls
+         loadTags() when that page is on screen (see src/components/Layout.jsx); if it never
+         gets that far, they load a few seconds after the page has. Everything below runs
+         straight away, so the page view and any other calls wait in each tool's queue (the
+         dataLayer, and clarity.q) and are sent as soon as the scripts arrive. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-Z6H2RXPLMT');
-    </script>
-    <!-- Microsoft Clarity (z8ed18io87). -->
-    <script type="text/javascript">
-      (function(c,l,a,r,i,t,y){
-          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-          t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-          y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "z8ed18io87");
+      window.clarity = window.clarity || function(){(clarity.q=clarity.q||[]).push(arguments);};
+      (function () {
+        var tags = [
+          'https://www.googletagmanager.com/gtm.js?id=GTM-WL22QCPC',
+          'https://www.googletagmanager.com/gtag/js?id=G-Z6H2RXPLMT',
+          'https://www.clarity.ms/tag/z8ed18io87'
+        ];
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          tags.forEach(function (src) {
+            var script = document.createElement('script');
+            script.async = true;
+            script.src = src;
+            document.head.appendChild(script);
+          });
+        }
+        window.loadTags = function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2000 });
+          else setTimeout(load, 200);
+        };
+        window.addEventListener('load', function () { setTimeout(load, 5000); }, { once: true });
+      })();
     </script>
     <!-- Each page's title, description, keywords, canonical URL, and sharing tags come from
          src/data/seo.js, and are written in here for every page when the site is built. -->

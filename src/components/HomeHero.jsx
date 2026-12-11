@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Link } from 'react-router';
 import Icon from './Icon.jsx';
 import { links, site } from '../data/site.js';
@@ -36,6 +36,16 @@ const slides = [
 ];
 const SLIDE_MS = 6000;
 
+// Whether the visitor asks for less motion. The page's HTML is built without knowing, so it's
+// taken as no until the site's script has taken the page over.
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+const watchMotion = (onChange) => {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
+
 // The home page banner: the slides fading one into the next on their own, with a bar per slide
 // (the current one fills while it shows) to jump to it. The slideshow holds while the pointer
 // is over it or keyboard focus is inside it, so a slide stays put while it's read or its
@@ -44,7 +54,7 @@ const SLIDE_MS = 6000;
 export default function HomeHero() {
   const [slide, setSlide] = useState(0);
   // Visitors who ask for less motion get no automatic changes; the bars still switch slides.
-  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reducedMotion = useSyncExternalStore(watchMotion, prefersReducedMotion, () => false);
   const [held, setHeld] = useState(false);
   const stopped = reducedMotion || held;
 

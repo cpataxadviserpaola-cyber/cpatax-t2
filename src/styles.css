@@ -2657,12 +2657,15 @@ body:has(.bio-dialog[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .page-head-actions .btn { width: 100%; }
 }
+/* The banner's heading and intro are each page's main content, so they show from the first
+   frame and only glide into place. Fading them in from invisible (like `rise`) made browsers,
+   and Google's page speed measurements, count the page as shown about a second later. */
 @media (prefers-reduced-motion: no-preference) {
   .page-head-title,
-  .page-head-side { animation: rise .9s var(--ease) backwards; }
-  .page-head-title { animation-delay: .06s; }
-  .page-head-side { animation-delay: .16s; }
+  .page-head-side { animation: settle .8s var(--ease) backwards; }
+  .page-head-side { animation-delay: .08s; }
 }
+@keyframes settle { from { transform: translateY(18px); } }
 
 /* ---------- Services page ---------- */
 /* Links to each group of services, just under the page banner. The negative margin pulls
@@ -4728,6 +4731,7 @@ a.option-main:hover { color: var(--crimson-600); }
     transition: opacity 1s var(--ease), translate 1s var(--ease);
   }
   .has-reveal .reveal.is-visible { opacity: 1; translate: none; }
+  .has-reveal .reveal.is-instant { transition: none; }
 }
 
 /* ---------- Motion preferences ---------- */

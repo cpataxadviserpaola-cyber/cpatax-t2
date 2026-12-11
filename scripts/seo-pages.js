@@ -1,15 +1,19 @@
 // Runs after `npm run build`. Saves a copy of the built index.html for every page in
 // src/data/seo.js with that page's title, description, keywords, canonical URL, and sharing
 // tags in its head, so search engines and link previews, which don't run the site's script,
-// see them. Also saves 404.html, which hosts serve for any other address (the site's script
-// then shows the right page, or "page not found"). The home page's copy also asks for the
+// see them. Each copy also comes with its page already drawn (src/entry-server.jsx), so the
+// page shows as soon as its HTML and styles arrive, and search engines read it all; the
+// site's script then takes it over. Also saves 404.html, which hosts serve for any other
+// address (the site's script then shows the right page, or "page not found"). The home page's copy also asks for the
 // banner's first photo straight away, and every other page's copy asks for that page's own
 // code alongside the site's main script instead of after it.
 //
 // Usage: node scripts/seo-pages.js [build folder, default dist]
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { build } from 'vite';
 import { pageHead, pages } from '../src/data/seo.js';
 import { allServices, hiddenServiceIds, servicePath, services } from '../src/data/services.js';
 import { industries, industryPath } from '../src/data/industries.js';
@@ -59,6 +63,25 @@ const homePreload =
   `imagesrcset="${homePhoto}-960.webp 960w, ${homePhoto}-1920.webp 1920w" imagesizes="100vw" ` +
   'fetchpriority="high" data-preload />';
 
+// The site built to run here, at build time, to draw each page (src/entry-server.jsx). It's
+// kept out of the build folder, so it isn't published.
+const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+const serverDir = resolve(projectRoot, 'node_modules/.cache/prerender');
+await build({
+  root: projectRoot,
+  base,
+  logLevel: 'warn',
+  build: {
+    ssr: 'src/entry-server.jsx',
+    outDir: serverDir,
+    emptyOutDir: true,
+    manifest: false,
+    copyPublicDir: false,
+  },
+});
+const { render } = await import(pathToFileURL(join(serverDir, 'entry-server.js')).href);
+const buildDate = new Date();
+
 // Each page's own code (every page but Home is a file of its own, see src/App.jsx), by address.
 // App.jsx names a page's code as `const Name = lazy(() => import('./…'))` (or `id: lazy(…)`
 // for an industry page) and gives its address as <Route path="…" element={<Name …; service
@@ -103,12 +126,27 @@ function codePreloads(path) {
   return files.map((file) => `<link rel="modulepreload" crossorigin href="${base}${file}" data-preload />`);
 }
 
-function save(file, path) {
+// A page drawn, ready to go in #root, with the day it was drawn for (see src/hooks/useToday.js).
+async function drawn(path) {
+  try {
+    const { html, day } = await render(base + path.slice(1), buildDate);
+    return `<div id="root" data-date="${day}">${html}</div>`;
+  } catch (error) {
+    console.error(`Couldn't draw ${path} at build time:`);
+    throw error;
+  }
+}
+
+// 404.html (path null) stays empty: hosts serve it for any address, so the site's script
+// draws whatever page that is.
+function save(file, path, root) {
   const target = join(outDir, file);
   mkdirSync(dirname(target), { recursive: true });
   const extra = path === null ? [] : path === '/' ? [homePreload] : codePreloads(path);
   const head = [renderHead(pageHead(path)), ...extra].join('\n    ');
-  writeFileSync(target, shell.replace('%SEO%', () => head));
+  let page = shell.replace('%SEO%', () => head);
+  if (root) page = page.replace('<div id="root"></div>', () => root);
+  writeFileSync(target, page);
 }
 
 // Each page is saved as <address>/index.html, and also as <address>.html when its address
@@ -125,17 +163,22 @@ const sitemapPath = new URL('../src/sitemap.xml', import.meta.url);
 copyFileSync(sitemapPath, join(outDir, 'sitemap.xml'));
 copyFileSync(new URL('../src/robots.txt', import.meta.url), join(outDir, 'robots.txt'));
 
+if (!shell.includes('<div id="root"></div>')) {
+  console.error('The built index.html has no empty <div id="root"></div> to draw the pages into.');
+  process.exit(1);
+}
 for (const path of shown) {
-  if (path === '/') save('index.html', path);
-  else if (path.endsWith('/')) save(`${path}index.html`, path);
+  const root = await drawn(path);
+  if (path === '/') save('index.html', path, root);
+  else if (path.endsWith('/')) save(`${path}index.html`, path, root);
   else {
-    save(`${path}.html`, path);
-    save(`${path}/index.html`, path);
+    save(`${path}.html`, path, root);
+    save(`${path}/index.html`, path, root);
   }
 }
 save('404.html', null);
 
-console.log(`SEO tags written for ${shown.length} pages and 404.html.`);
+console.log(`SEO tags written and pages drawn for ${shown.length} pages, and 404.html.`);
 // Such a page still works; it just fetches its code a little later.
 if (unmatched.length) {
   console.warn(`No early code fetch for (check its route in src/App.jsx): ${[...new Set(unmatched)].join(', ')}`);

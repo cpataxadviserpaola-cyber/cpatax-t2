@@ -38,13 +38,16 @@ npm run preview   # serve the production build locally
 
 ```
 index.html              HTML shell and fonts
-scripts/seo-pages.js    After a build, writes each page's HTML with its SEO tags (the home page's also preloads the banner photo)
+scripts/seo-pages.js    After a build, writes each page's HTML with its SEO tags and the page already drawn
+                        (src/entry-server.jsx), so it shows before the script loads (the home page's also
+                        preloads the banner photo)
 scripts/client-workbook/ Builds and checks the client fee estimator Excel workbook (see its README)
 public/favicon.svg      Site icon
 public/team/            Team photos
 public/files/           Downloads (2027 pricing guide PDF)
 src/
-  main.jsx              App entry: router and global styles
+  main.jsx              App entry: router and global styles; takes over a built page's HTML
+  entry-server.jsx      Draws a page's HTML at build time (used by scripts/seo-pages.js)
   App.jsx               Route definitions
   styles.css            All site styles; colors and fonts are CSS variables at the top
   data/
@@ -65,6 +68,7 @@ src/
                         ProcessSteps, FaqSection, CtaSection, Ribbons…)
   hooks/
     useReveal.js        Fades `.reveal` elements in as they scroll into view
+    useToday.js         Today's date for deadlines and the footer year, matching the built HTML at first
   utils/asset.js        Resolves files in public/ against the site's base URL
   pages/                One component per route
 ```
@@ -94,7 +98,7 @@ formEndpoint: 'https://formspree.io/f/your-id',
 
 ## Deploying
 
-`npm run build` outputs a static site to `dist/` that any static host can serve (Netlify, Vercel, Cloudflare Pages, GitHub Pages, or a regular web server). The build also copies `index.html` to `404.html`, so direct links such as `/services` still load on hosts that serve a 404 page for unknown paths.
+`npm run build` outputs a static site to `dist/` that any static host can serve (Netlify, Vercel, Cloudflare Pages, GitHub Pages, or a regular web server). Each page's HTML comes with the page already drawn, so it shows before the site's script has loaded and search engines can read it; anything that depends on today's date (the next IRS deadline, the tax calendar) is drawn for the day of the build, then brought up to date by the script. The build also writes an empty `404.html`, so direct links to any other address still load on hosts that serve a 404 page for unknown paths.
 
 ### GitHub Pages
 

@@ -4,6 +4,7 @@ import Icon from './Icon.jsx';
 import { links, site } from '../data/site.js';
 import { menuServices } from '../data/navigation.js';
 import { industries } from '../data/industries.js';
+import useToday from '../hooks/useToday.js';
 
 const clientTools = [
   { href: links.portal, label: 'Client Portal Login', icon: 'lock' },
@@ -12,6 +13,8 @@ const clientTools = [
 ];
 
 export default function Footer() {
+  const year = useToday().getFullYear();
+
   return (
     <footer className="site-footer surface-dark">
       <div className="container">
@@ -104,7 +107,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <div className="footer-legal">
             <p>
-              &copy; {new Date().getFullYear()} {site.name}. All rights reserved. South Carolina
+              &copy; {year} {site.name}. All rights reserved. South Carolina
               licensed CPA firm serving clients nationwide, in {site.languages}.
             </p>
             <ul>

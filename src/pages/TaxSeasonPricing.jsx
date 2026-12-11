@@ -3,6 +3,10 @@ import CtaSection from '../components/CtaSection.jsx';
 import QuoteCalculator from '../components/QuoteCalculator.jsx';
 import { TaxSeasonPricingContent } from '../components/TaxSeasonSections.jsx';
 
+// The fee estimator (src/components/QuoteCalculator.jsx) is hidden for now. Set this to true
+// to show it again, below the pricing guide.
+const showFeeEstimator = false;
+
 export default function TaxSeasonPricing() {
   return (
     <div className="pricing-page">
@@ -20,11 +24,13 @@ export default function TaxSeasonPricing() {
           <TaxSeasonPricingContent />
         </div>
       </section>
-      <section className="section" id="estimate">
-        <div className="container">
-          <QuoteCalculator />
-        </div>
-      </section>
+      {showFeeEstimator && (
+        <section className="section" id="estimate">
+          <div className="container">
+            <QuoteCalculator />
+          </div>
+        </section>
+      )}
       <CtaSection title={<>Questions About <em>Pricing?</em></>} text="Contact us to discuss your situation and the services you need." />
     </div>
   );

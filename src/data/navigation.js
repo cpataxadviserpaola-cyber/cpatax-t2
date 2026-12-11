@@ -116,7 +116,7 @@ export const mainNav = [
           label: 'Tax season',
           items: [
             { label: 'Our Tax Season Process', to: '/tax-season/process', icon: 'calendar', text: 'What happens, step by step' },
-            { label: 'Pricing', to: '/tax-season/pricing', icon: 'banknote', text: 'Our fees and 2026 pricing guide' },
+            { label: 'Pricing', to: '/tax-season/pricing', icon: 'banknote', text: 'Our fees and 2027 pricing guide' },
             { label: 'Tax Tool Box', to: '/tax-season/toolbox', icon: 'toolbox', text: 'Refund status, IRS payments, and more' },
           ],
         },

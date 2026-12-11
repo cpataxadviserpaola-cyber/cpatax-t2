@@ -168,19 +168,9 @@ export const linkCategories = [
         text: 'AVG Anti-Virus FREE Edition is a well-known anti-virus protection tool. AVG Anti-Virus FREE is available free-of-charge to home users for the life of the product! Rapid virus database updates are available for the lifetime of the product, thereby providing the high-level of detection capability that millions of users around the world trust to protect their computers. AVG Anti-Virus FREE is easy-to-use and will not slow your system down (low system resource requirements).',
       },
       {
-        title: 'Ad-Aware',
-        url: 'http://www.lavasoft.com/',
+        title: 'Adaware',
+        url: 'https://www.adaware.com/',
         text: 'A download.com 5 star resource, Ad-Aware has the ability to scan your RAM, registry, hard drives, and external storage devices for known data-mining, advertising, and tracking components, usually referred to as spy ware. Ad-aware SE can easily clean your system, allowing you to maintain a higher degree of privacy while you surf the Web. Be warned that ad-aware may disable your file sharing software.',
-      },
-      {
-        title: 'Ardamax Keylogger',
-        url: 'https://www.ardamax.com/info_akll.html',
-        text: "Ardamax Keylogger Lite is a free keystroke recorder that captures user's activity and saves it to a log file. The log file can be viewed as a text or web page. Use this tool to find out what is happening on your computer while you are away, maintain a backup of your typed data automatically or use it to monitor your kids. Also you can use it as a monitoring device for detecting unauthorized access.",
-      },
-      {
-        title: 'Naomi Content Filtering',
-        url: 'https://naomi.en.download.it/',
-        text: 'Naomi is an Internet content filtering program, intended for families and parents in particular. It constantly monitors all Internet connections for inappropriate materials, and immediately closes down the browser if encountered. The programs considerations include obscene or violent contents; pornography in the form of images or texts, as well as sites that popularize drugs, gambling, terrorism, hate propaganda and more.',
       },
     ],
   },

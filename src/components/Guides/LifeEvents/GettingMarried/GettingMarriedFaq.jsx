@@ -106,8 +106,8 @@ const sections = [
         </p>
         <p>
           The IRS provides guidance on{' '}
-          <a href="https://www.irs.gov/individuals/filing-taxes-after-marriage" {...external}>
-            filing taxes after marriage
+          <a href="https://www.irs.gov/filing/filing-status" {...external}>
+            choosing a filing status
           </a>
           . A tax professional can help compare outcomes for your specific circumstances.
         </p>

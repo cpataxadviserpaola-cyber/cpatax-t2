@@ -29,7 +29,7 @@ npm run preview   # serve the production build locally
 | `/services` | `src/pages/Services.jsx` | Services grouped by business, individual, and international, each group beside its introduction; industries; financial planning |
 | `/services/:id` | `src/pages/ServiceDetail.jsx` | One page per service (see the ids in `src/data/services.js`): overview, what to expect, process, and FAQs in one reading column, then related services |
 | `/about` | `src/pages/About.jsx` | Firm story and key facts, mission, core values, team |
-| `/client-center` | `src/pages/ClientCenter.jsx` | Client portal, online payment, scheduling, refund tracking, upcoming IRS deadlines, 2026 pricing (individual and business tabs) |
+| `/client-center` | `src/pages/ClientCenter.jsx` | Client portal, online payment, scheduling, refund tracking, upcoming IRS deadlines, 2027 pricing (individual and business tabs) |
 | `/financial-planning` | `src/pages/FinancialPlanning.jsx` | Financial planning through Yellow Oak Financial Planning |
 | `/contact` | `src/pages/Contact.jsx` | Contact form, address, phone, fax, email, online scheduling |
 | anything else | `src/pages/NotFound.jsx` | 404 page |
@@ -39,9 +39,10 @@ npm run preview   # serve the production build locally
 ```
 index.html              HTML shell and fonts
 scripts/seo-pages.js    After a build, writes each page's HTML with its SEO tags (the home page's also preloads the banner photo)
+scripts/client-workbook/ Builds and checks the client fee estimator Excel workbook (see its README)
 public/favicon.svg      Site icon
 public/team/            Team photos
-public/files/           Downloads (2026 pricing guide PDF)
+public/files/           Downloads (2027 pricing guide PDF)
 src/
   main.jsx              App entry: router and global styles
   App.jsx               Route definitions
@@ -55,7 +56,9 @@ src/
                         action, and the Client Center's tax calendar
     opportunities.js    Situations and tax opportunities for the Home page finder
     team.js             Team directory (Home and About pages)
-    pricing.js          Pricing tiers shown in the Client Center (from the 2026 pricing guide)
+    pricing.js          Pricing tiers shown in the Client Center (from the 2027 pricing guide)
+    quoteCalculator.js  Fee estimator prices and rates, copied from the 2027 Quote Calculator workbook
+    quoteQuestions.js   Fee estimator questions in client wording (website and client workbook)
     yearPlan.js         A client's check-ins through the year (Home hero and timeline)
   components/           Layout, TopBar, Header, Footer, ContactForm, Icon and shared sections
                         (PageHero, SectionHead, ServicesDirectory, WhyUs, Comparison,
@@ -75,6 +78,7 @@ Content lives in data files, so each change updates every page that uses it:
 - **`src/data/team.js`**: team members, roles, bios, and photos (portrait files go in `public/team/`).
 - **`src/data/clientStates.js`**: the states pinned on the Home page map, where most clients are (two-letter codes), and the home state the map's lines run from. `src/data/usMap.js` holds the map's dots for every state, so adding a state needs only its code here.
 - **`src/data/pricing.js`**: pricing tiers shown in the Client Center. Update it together with the PDF in `public/files/`.
+- **`src/data/quoteCalculator.js`** and **`src/data/quoteQuestions.js`**: the fee estimator on the Pricing page. The first holds the prices and rates, which must match `Pricing 2027 - Quote Calculator.xlsx`. The second holds the questions clients answer. The formulas are in `src/components/quoteEstimate.js`, and `src/components/quoteAnswers.js` turns answers into Quote Calculator inputs. After changing prices or questions, rebuild the client Excel workbook as described in `scripts/client-workbook/README.md`.
 - **`src/data/deadlines.js`**: the tax deadlines counted down in the top bar. Past dates drop off on their own; add the next year's dates before the list runs out.
 - **`src/data/seo.js`**: each page's search title, meta description, keywords, and what shared links show (Open Graph and X), by page address. Canonical URLs are built from `siteUrl` there. `npm run build` writes these into every page's HTML so search engines and link previews see them.
 

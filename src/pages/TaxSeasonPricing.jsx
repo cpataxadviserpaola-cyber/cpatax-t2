@@ -1,5 +1,6 @@
 import PageHero from '../components/PageHero.jsx';
 import CtaSection from '../components/CtaSection.jsx';
+import QuoteCalculator from '../components/QuoteCalculator.jsx';
 import { TaxSeasonPricingContent } from '../components/TaxSeasonSections.jsx';
 
 export default function TaxSeasonPricing() {
@@ -17,6 +18,11 @@ export default function TaxSeasonPricing() {
       <section className="section section-white">
         <div className="container">
           <TaxSeasonPricingContent />
+        </div>
+      </section>
+      <section className="section" id="estimate">
+        <div className="container">
+          <QuoteCalculator />
         </div>
       </section>
       <CtaSection title={<>Questions About <em>Pricing?</em></>} text="Contact us to discuss your situation and the services you need." />

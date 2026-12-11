@@ -65,7 +65,7 @@ export const pages = {
   '/tax-season/pricing': {
     title: 'Tax Preparation Pricing | CPA Tax Adviser',
     description:
-      'Review individual and business tax preparation pricing, fee factors, and download the 2026 pricing guide.',
+      'Review individual and business tax preparation pricing, fee factors, and download the 2027 pricing guide.',
     keywords: '',
   },
   '/tax-season/toolbox': {
@@ -156,7 +156,7 @@ export const pages = {
   '/tax-season': {
     title: 'Tax Season | CPA Tax Adviser',
     description:
-      'Our tax season process, pricing and the 2026 pricing guide, the client portal tutorial and login, a tax tool box, and upcoming IRS deadlines for CPA Tax Adviser clients.',
+      'Our tax season process, pricing and the 2027 pricing guide, the client portal tutorial and login, a tax tool box, and upcoming IRS deadlines for CPA Tax Adviser clients.',
     keywords: '',
   },
   '/industries': {
@@ -1145,12 +1145,6 @@ export const pages = {
       'Steps to take when debts become hard to pay: working with creditors, budgeting, credit counseling, bankruptcy, and avoiding credit repair scams, from CPA Tax Adviser.',
     keywords: '',
   },
-  '/guides/life-events/preparing-for-college/bank-accounts': {
-    title: 'Bank Accounts: What to Look and Ask For | CPA Tax Adviser',
-    description:
-      'Compare bank and credit-union accounts by access, fees, rates, services, deposit insurance, and questions to ask before opening an account.',
-    keywords: '',
-  },
   '/guides/life-events/getting-married': {
     title: 'Getting Married: Financial Guides | CPA Tax Adviser',
     description:
@@ -1251,12 +1245,6 @@ export const pages = {
     title: "Disability Benefits: How to Get All You're Entitled To | CPA Tax Adviser",
     description:
       'Social Security disability benefits: who qualifies, how payments work, changes you must report, case reviews, returning to work, and your right to appeal.',
-    keywords: '',
-  },
-  '/guides/life-events/getting-married/homeowners-insurance': {
-    title: "Homeowner's Insurance: How to Get the Best Coverage and Value | CPA Tax Adviser",
-    description:
-      "What homeowner's insurance covers, the coverage to consider, how to shop for a policy, a glossary of terms, and an inventory sheet for your belongings.",
     keywords: '',
   },
   '/guides/life-events/getting-married/asset-allocation': {

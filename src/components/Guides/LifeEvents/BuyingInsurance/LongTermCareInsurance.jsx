@@ -472,7 +472,7 @@ export default function LongTermCareInsurance() {
       <Callout label="Planning Aid">
         <p>
           For further information on Medicaid care services, see{' '}
-          <a href="https://www.medicaid.gov/medicaid/long-term-services-supports/index.html" {...external}>
+          <a href="https://www.medicaid.gov/medicaid/long-term-services-supports" {...external}>
             Medicaid Long-Term Services and Supports
           </a>
           .

@@ -167,7 +167,6 @@ const ApplyingForALoan = lazy(() => import('./components/Guides/LifeEvents/Deali
 const GettingALoanFaq = lazy(() => import('./components/Guides/LifeEvents/DealingwithYourBank/GettingALoanFaq.jsx'));
 const LoanQuestionsFaq = lazy(() => import('./components/Guides/LifeEvents/DealingwithYourBank/LoanQuestionsFaq.jsx'));
 const PreparingForCollege = lazy(() => import('./components/Guides/LifeEvents/PreparingforCollege/PreparingForCollege.jsx'));
-const BankAccounts = lazy(() => import('./components/Guides/LifeEvents/PreparingforCollege/BankAccounts.jsx'));
 const GettingMarried = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/GettingMarried.jsx'));
 const GettingMarriedFaq = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/GettingMarriedFaq.jsx'));
 const GettingMarriedGuidelines = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/FinancialGuidelines.jsx'));
@@ -185,7 +184,6 @@ const YourRetirementPlan = lazy(() => import('./components/Guides/LifeEvents/Ret
 const SavingMoney = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/SavingMoney.jsx'));
 const DisabilityInsurance = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/DisabilityInsurance.jsx'));
 const DisabilityBenefits = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/DisabilityBenefits.jsx'));
-const HomeownersInsurance = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/HomeownersInsurance.jsx'));
 const AssetAllocation = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/AssetAllocation.jsx'));
 const SocialSecurityBenefits = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/SocialSecurityBenefits.jsx'));
 const InvestmentBasics = lazy(() => import('./components/Guides/LifeEvents/GettingMarried/InvestmentBasics.jsx'));
@@ -454,7 +452,11 @@ export default function App() {
           path="guides/life-events/preparing-for-college/credit-cards"
           element={<Navigate to="/guides/life-events/improving-your-credit/credit-cards" replace />}
         />
-        <Route path="guides/life-events/preparing-for-college/bank-accounts" element={<BankAccounts />} />
+        {/* An earlier copy of the Bank Accounts guide; the Preparing for College topic links to the main one. */}
+        <Route
+          path="guides/life-events/preparing-for-college/bank-accounts"
+          element={<Navigate to="/guides/life-events/dealing-with-your-bank/bank-accounts" replace />}
+        />
         <Route
           path="guides/life-events/preparing-for-college/car-insurance"
           element={<Navigate to="/guides/life-events/buying-and-maintaining-a-car/car-insurance" replace />}
@@ -485,7 +487,11 @@ export default function App() {
         <Route path="guides/life-events/getting-married/saving-money" element={<SavingMoney />} />
         <Route path="guides/life-events/getting-married/disability-insurance" element={<DisabilityInsurance />} />
         <Route path="guides/life-events/getting-married/disability-benefits" element={<DisabilityBenefits />} />
-        <Route path="guides/life-events/getting-married/homeowners-insurance" element={<HomeownersInsurance />} />
+        {/* An earlier copy of the Homeowner's Insurance guide; the Getting Married topic links to the main one. */}
+        <Route
+          path="guides/life-events/getting-married/homeowners-insurance"
+          element={<Navigate to="/guides/life-events/buying-and-selling-a-home/homeowners-insurance" replace />}
+        />
         <Route path="guides/life-events/getting-married/asset-allocation" element={<AssetAllocation />} />
         <Route path="guides/life-events/getting-married/social-security-benefits" element={<SocialSecurityBenefits />} />
         <Route path="guides/life-events/getting-married/investment-basics" element={<InvestmentBasics />} />

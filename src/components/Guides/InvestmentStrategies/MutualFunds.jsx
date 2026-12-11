@@ -25,11 +25,6 @@ const organizations = [
     text: 'A trade association of fund companies that publishes an annual directory of mutual funds',
     lines: ['1401 H Street NW, Suite 1200', 'Washington, DC 20005', 'Tel: 202-326-5800'],
   },
-  {
-    name: 'Mutual Fund Education Alliance',
-    website: 'www.mfea.com',
-    text: 'Publishes an annual guide to low-cost mutual funds',
-  },
 ];
 
 const sections = [

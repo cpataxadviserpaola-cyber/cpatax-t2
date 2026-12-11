@@ -1,8 +1,8 @@
-// Average investment ranges from the CPA Tax Adviser Pricing Guide 2026
-// (public/files/CPA-Tax-Adviser-Pricing-Guide-2026.pdf). Update both together.
+// Average investment ranges from the CPA Tax Adviser Pricing Guide 2027
+// (public/files/CPA-Tax-Adviser-Pricing-Guide-2027.pdf). Update both together.
 export const pricingNotes = {
   typical:
-    'Because most of our clients have business activity, investments, rental properties, or multi-state considerations, the typical investment falls between $900 and $1,500+.',
+    'Because most of our clients have business activity, investments, rental properties, or multi-state considerations, the typical investment falls between $900 and $1,600+.',
   final:
     'The ranges shown reflect the average investment for clients within each complexity tier. Final fees are determined after evaluating your specific tax situation and required reporting.',
   business:
@@ -17,23 +17,23 @@ export const pricingTables = [
     rows: [
       {
         level: 'Core Complexity',
-        detail: 'W-2 income, standard investment activity, limited additional reporting',
-        price: '$650 – $900',
+        detail: 'W-2 and retirement income, standard investment activity, limited additional reporting',
+        price: '$675 – $900',
       },
       {
         level: 'Layered Complexity',
         detail: 'Business income, rental properties, K-1s, multi-state filings, expanded investment portfolios',
-        price: '$900 – $1,500+',
+        price: '$900 – $1,600+',
         featured: true,
       },
       {
         level: 'Advanced & Strategic',
         detail: 'Equity compensation, AMT exposure, multiple entities, 1031 exchanges, significant transactions',
-        price: '$1,500 – $2,500+',
+        price: '$1,600 – $2,750+',
       },
       {
         level: 'International & Cross-Border',
-        detail: 'Foreign earned income exclusion, FBAR, FATCA reporting, foreign entities',
+        detail: 'Nonresident returns, foreign earned income exclusion, foreign tax credit, FBAR and FATCA reporting, foreign entities',
         price: 'Custom pricing',
       },
     ],
@@ -49,13 +49,18 @@ export const pricingTables = [
         price: '$1,500 – $3,500+',
       },
       {
-        level: 'Partnerships',
+        level: 'Partnerships & LLCs',
         detail: 'Number of partners, capital accounts, guaranteed payments, K-1 allocations, state filings',
         price: '$1,500 – $3,500+',
       },
       {
+        level: 'C Corporations',
+        detail: 'Corporate income tax, officer compensation, cost of goods sold, state filings',
+        price: '$1,500 – $3,500+',
+      },
+      {
         level: 'Advanced Business Reporting',
-        detail: 'Multi-state apportionment, ownership changes, prior-year clean-up, restructuring',
+        detail: 'Multi-state apportionment, ownership changes, prior-year clean-up, restructuring, foreign ownership',
         price: 'Custom pricing',
       },
     ],

@@ -2895,7 +2895,8 @@ body:has(.bio-dialog[open]) { overflow: hidden; }
 
 /* Blocks laid out from a firm's page document (`content` in src/data/services.js) */
 .detail-note { margin: 0 0 1.75rem; font-size: .8rem; line-height: 1.55; white-space: pre-line; color: var(--muted); }
-.detail-subhead { margin: 2.6rem 0 .9rem; font-size: clamp(1.3rem, 1.18rem + .45vw, 1.55rem); }
+/* An h2 in a block without a title, an h3 under one; set the same either way. */
+.detail-block .detail-subhead { margin: 2.6rem 0 .9rem; font-size: clamp(1.3rem, 1.18rem + .45vw, 1.55rem); line-height: 1.2; }
 .detail-block > h2 + .detail-subhead { margin-top: 0; }
 .detail-block > p + .detail-list,
 .detail-list { gap: .7rem; margin: 1.1rem 0 1.6rem; }
@@ -3702,6 +3703,183 @@ body:has(.bio-dialog[open]) { overflow: hidden; }
   .pricing-tabs { width: 100%; }
   .pricing-tab { flex: 1; padding: .7rem .6rem; font-size: .82rem; line-height: 1.25; }
   .pricing-foot .btn { width: 100%; }
+}
+
+/* ---------- Fee estimator on the Pricing page (src/components/QuoteCalculator.jsx) ---------- */
+/* One topic per screen in a single card: progress bar, questions, then Back and Next. */
+.quote { max-width: 900px; margin: 0 auto; }
+.quote-wizard { padding: clamp(1.5rem, 4vw, 2.75rem); scroll-margin-top: calc(var(--header-h-scrolled) + 1rem); }
+
+.quote-progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .6rem;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.quote-restart {
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: .08em;
+  color: var(--crimson-600);
+  cursor: pointer;
+}
+.quote-restart:hover { color: var(--wine-900); text-decoration: underline; text-underline-offset: 3px; }
+.quote-progress-track { height: 6px; overflow: hidden; border-radius: 999px; background: var(--wine-100); }
+.quote-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wine-900), var(--crimson-600));
+  transition: width .4s var(--ease);
+}
+
+.quote-panel-title { margin: 1.75rem 0 .4rem; font-size: var(--fs-h3); font-weight: 800; color: var(--ink); }
+.quote-panel-title:focus { outline: none; }
+.quote-panel-intro { margin: 0 0 1.5rem; color: var(--muted); }
+.quote-question + .quote-question { margin-top: 1.75rem; }
+.quote-question-label { margin: 0 0 .75rem; font-size: .95rem; font-weight: 700; color: var(--ink); }
+.quote-note { margin: .85rem 0 0; font-size: .84rem; line-height: 1.55; color: var(--muted); }
+
+/* A yes/no answer as a card with a tick. A "how many?" it asks opens below it. */
+.quote-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); align-items: start; gap: .6rem; }
+.quote-chips.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.quote-chip {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.quote-chip:hover { border-color: var(--line-strong); }
+.quote-chip.is-on { border-color: var(--wine-700); background: var(--surface); box-shadow: 0 0 0 3px rgb(223 190 134 / 30%); }
+.quote-chip:has(input:focus-visible) { outline: 2px solid var(--wine-700); outline-offset: 2px; }
+.quote-chip > label { position: relative; display: flex; align-items: center; gap: .75rem; padding: .85rem .95rem; cursor: pointer; }
+.quote-chip > label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.quote-chips.is-two .quote-chip > label { padding: 1.1rem 1.2rem; }
+.quote-chip-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--wine-100);
+  color: var(--wine-800);
+  transition: background-color .2s ease, color .2s ease;
+}
+.quote-chip-icon .icon { width: 20px; height: 20px; }
+.quote-chip.is-on .quote-chip-icon { background: var(--wine-900); color: var(--gold-300); }
+.quote-chip-text { flex: 1; font-size: .92rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.quote-chips.is-two .quote-chip-text { font-size: 1rem; font-weight: 700; }
+.quote-chip-text small { display: block; margin-top: .2rem; font-size: .78rem; font-weight: 500; color: var(--muted); }
+.quote-chip-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: transparent;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+.quote-chip-check .icon { width: 13px; height: 13px; stroke-width: 3; }
+.quote-chip.is-on .quote-chip-check { border-color: var(--crimson-600); background: var(--crimson-600); color: #fff; }
+.quote-chip .quote-count { padding: 0 .95rem .95rem; }
+
+.quote-count label,
+.quote-field-label { font-size: .82rem; font-weight: 700; line-height: 1.35; color: var(--ink); }
+.quote-count .calc-stepper input { padding-block: .6rem; }
+.quote .calc-switch { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); }
+.quote-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.4rem; }
+.quote-row:not(.is-two, .is-three) { max-width: 30rem; }
+.quote-row.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quote-row.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; margin-top: 0; }
+
+/* "Show the List" for a step most people skip. */
+.quote-more { padding: .75rem 1.35rem; font-size: .9rem; }
+
+/* One choice from a few, each with a line on what it means. */
+.quote-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: .6rem; }
+.quote-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.quote-option:hover { border-color: var(--line-strong); }
+.quote-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.quote-option:has(input:focus-visible) { outline: 2px solid var(--wine-700); outline-offset: 2px; }
+.quote-option strong { font-size: .95rem; color: var(--ink); }
+.quote-option span { font-size: .82rem; line-height: 1.45; color: var(--muted); }
+.quote-option.is-on { border-color: var(--wine-900); background: var(--wine-900); }
+.quote-option.is-on strong { color: #fff; }
+.quote-option.is-on span { color: var(--on-dark); }
+
+/* Each business return chosen gets its own box of questions. */
+.quote-business { margin-top: 1.25rem; padding: clamp(1.1rem, 2.5vw, 1.5rem); border: 1px solid var(--line); border-radius: 18px; background: var(--bg); }
+.quote-business-name { margin: 0 0 1rem; font-size: 1.02rem; font-weight: 800; color: var(--wine-900); }
+.quote-business .quote-question-label { margin-top: 1.4rem; }
+.quote-business .quote-chip { background: var(--surface); }
+
+/* The estimate: a wine card with only the fee and what to do next. */
+.quote-result {
+  margin-top: 1.25rem;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: var(--radius-lg);
+  background:
+    var(--grain),
+    radial-gradient(520px 320px at 100% 0%, rgb(223 190 134 / 20%), transparent 60%),
+    var(--wine-900);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+.quote-result-label { margin: 0; font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-300); }
+.quote-total {
+  margin: .4rem 0 .6rem;
+  font-size: clamp(2.4rem, 1.8rem + 2.2vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.quote-result-text { max-width: 34rem; margin: .6rem auto 0; font-size: .98rem; line-height: 1.6; color: var(--on-dark-strong); }
+.quote-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; }
+.quote-fine { max-width: 34rem; margin: 1.25rem auto 0; font-size: .78rem; line-height: 1.55; color: var(--on-dark-muted); }
+
+/* Back and Next. */
+.quote-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.quote-back .icon { transform: scaleX(-1); }
+
+@media (max-width: 720px) {
+  .quote-row.is-three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .quote-chips.is-two,
+  .quote-row.is-two { grid-template-columns: minmax(0, 1fr); }
+  .quote-nav .btn { flex: 1; padding-inline: 1rem; }
+  .quote-actions .btn { width: 100%; }
 }
 
 /* ---------- Contact ---------- */

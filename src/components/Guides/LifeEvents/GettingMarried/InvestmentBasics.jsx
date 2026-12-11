@@ -24,11 +24,6 @@ const organizations = [
     text: 'An organization promoting public understanding of mutual funds',
     lines: ['1401 H Street NW, Suite 1100', 'Washington, DC 20005', 'Tel: 202-326-5800'],
   },
-  {
-    name: 'Mutual Fund Education Alliance',
-    website: 'www.mfea.com',
-    text: 'Pricing and performance information on thousands of mutual funds plus news and educational information about fund investing.',
-  },
 ];
 
 const glossary = [

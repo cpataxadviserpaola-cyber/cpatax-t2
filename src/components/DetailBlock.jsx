@@ -20,7 +20,13 @@ export default function DetailBlock({ section, lead, action }) {
       {section.eyebrow && <p className="eyebrow">{section.eyebrow}</p>}
       {section.title && <h2>{section.title}</h2>}
       {section.content?.map((item, index) => (
-        <ContentItem key={index} item={item} lead={index === leadIndex} action={action} />
+        <ContentItem
+          key={index}
+          item={item}
+          lead={index === leadIndex}
+          action={action}
+          headingLevel={section.title ? 'h3' : 'h2'}
+        />
       ))}
       {section.paragraphs?.map((paragraph, index) => (
         <p key={index} className={lead && index === 0 ? 'detail-lead' : undefined}>
@@ -83,8 +89,9 @@ export default function DetailBlock({ section, lead, action }) {
 // One item of a block's `content`: a paragraph (a string, where **double asterisks** mark
 // bold words), or a { heading }, a bulleted { list } (with an optional `icon`), a
 // { numbered } list, { cards } that can link to other blocks (`to: '#id'`), or a bold
-// { callout } beside the contact button (or the phone number, with `phone: true`).
-function ContentItem({ item, lead, action }) {
+// { callout } beside the contact button (or the phone number, with `phone: true`). A heading
+// is an h3 under the block's own title, or an h2 when the block has none, so no level is skipped.
+function ContentItem({ item, lead, action, headingLevel: Heading }) {
   if (typeof item === 'string') {
     return (
       <p className={lead ? 'detail-lead' : undefined}>
@@ -92,7 +99,7 @@ function ContentItem({ item, lead, action }) {
       </p>
     );
   }
-  if (item.heading) return <h3 className="detail-subhead">{item.heading}</h3>;
+  if (item.heading) return <Heading className="detail-subhead">{item.heading}</Heading>;
   if (item.list) {
     return (
       <ul className="checklist detail-list">

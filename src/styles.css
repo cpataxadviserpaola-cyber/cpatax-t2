@@ -4705,8 +4705,10 @@ a.option-main:hover { color: var(--crimson-600); }
 .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem; }
 .footer-legal p { max-width: 560px; }
 .footer-legal ul { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-.site-footer .footer-legal a { color: var(--on-dark); }
-.site-footer .footer-legal a:hover { color: #fff; }
+.site-footer .footer-bottom a { color: var(--on-dark); }
+.site-footer .footer-bottom a:hover { color: #fff; }
+/* The designer credit's link sits inside a sentence, so it is underlined. */
+.site-footer .disclaimer a { text-decoration: underline; text-underline-offset: 2px; }
 /* Narrower screens: the brand across the top, the three lists under it. */
 @media (max-width: 1100px) {
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

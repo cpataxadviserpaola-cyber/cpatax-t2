@@ -12,6 +12,10 @@ const clientTools = [
   { href: links.schedule, label: 'Schedule an Appointment', icon: 'calendar' },
 ];
 
+// The Visit block (mailing address and fax) is hidden for now. Set this to true to show it
+// again, below Clients. The Contact page still shows both.
+const showVisitDetails = false;
+
 export default function Footer() {
   const year = useToday().getFullYear();
 
@@ -86,21 +90,25 @@ export default function Footer() {
               ))}
             </ul>
 
-            <h2 className="footer-title footer-title-spaced">Visit</h2>
-            <ul className="footer-links footer-icons">
-              <li>
-                <Icon name="pin" />
-                <span>
-                  {site.address[0]}
-                  <br />
-                  {site.address[1]}
-                </span>
-              </li>
-              <li>
-                <Icon name="file" />
-                <span>Fax {site.fax}</span>
-              </li>
-            </ul>
+            {showVisitDetails && (
+              <>
+                <h2 className="footer-title footer-title-spaced">Visit</h2>
+                <ul className="footer-links footer-icons">
+                  <li>
+                    <Icon name="pin" />
+                    <span>
+                      {site.address[0]}
+                      <br />
+                      {site.address[1]}
+                    </span>
+                  </li>
+                  <li>
+                    <Icon name="file" />
+                    <span>Fax {site.fax}</span>
+                  </li>
+                </ul>
+              </>
+            )}
           </div>
         </div>
 
@@ -119,7 +127,13 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <p className="disclaimer">Website designed and developed by Milta Accounting Services.</p>
+          <p className="disclaimer">
+            Website designed and developed by{' '}
+            <a href={links.designer} target="_blank" rel="noopener noreferrer">
+              Milta Accounting Services
+            </a>
+            .
+          </p>
         </div>
       </div>
     </footer>

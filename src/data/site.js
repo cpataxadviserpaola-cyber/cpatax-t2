@@ -39,6 +39,8 @@ export const links = {
   financialPlanning: 'https://www.yellowoakfp.com/',
   linkedin: 'https://www.linkedin.com/company/cpataxadviser/',
   x: 'https://x.com/paomartinez85',
+  // The site's designer, credited at the bottom of the footer.
+  designer: 'https://miltafs.com/',
 };
 
 // Key facts shown on the Home and About pages.

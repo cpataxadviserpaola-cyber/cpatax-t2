@@ -60,6 +60,7 @@ src/
     opportunities.js    Situations and tax opportunities for the Home page finder
     team.js             Team directory (Home and About pages)
     pricing.js          Pricing tiers shown in the Client Center (from the 2027 pricing guide)
+    assessmentQuestions.js  Complexity assessment questions and the tier each answer points to
     quoteCalculator.js  Fee estimator prices and rates, copied from the 2027 Quote Calculator workbook
     quoteQuestions.js   Fee estimator questions in client wording (website and client workbook)
     yearPlan.js         A client's check-ins through the year (Home hero and timeline)
@@ -77,12 +78,13 @@ src/
 
 Content lives in data files, so each change updates every page that uses it:
 
-- **`src/data/site.js`**: firm details (phone, fax, email, address, slogan, mission), the current client announcement, links to the client portal, payments, scheduling, and social profiles, and the key facts shown on the Home and About pages.
+- **`src/data/site.js`**: firm details (phone, fax, email, address, slogan, mission), the current client announcement, links to the client portal, payments, scheduling, and social profiles, and the key facts shown on the Home and About pages. `showFinancialCalculators` shows or hides the Financial Calculators section of the Resources page and its link in the Resources menu (hidden for now; the calculator pages stay on the site either way).
 - **`src/data/services.js`**: everything about each service, including its group, menu tagline, page headline, overview, "What's included" list, highlights, process steps, FAQs, notices, and related services, plus the industries list. Adding an entry here creates a new service page and menu item automatically.
 - **`src/data/team.js`**: team members, roles, bios, and photos (portrait files go in `public/team/`).
 - **`src/data/clientStates.js`**: the states pinned on the Home page map, where most clients are (two-letter codes), and the home state the map's lines run from. `src/data/usMap.js` holds the map's dots for every state, so adding a state needs only its code here.
 - **`src/data/pricing.js`**: pricing tiers shown in the Client Center. Update it together with the PDF in `public/files/`.
-- **`src/data/quoteCalculator.js`** and **`src/data/quoteQuestions.js`**: the fee estimator on the Pricing page (hidden for now; set `showFeeEstimator` in `src/pages/TaxSeasonPricing.jsx` to `true` to show it). The first holds the prices and rates, which must match `Pricing 2027 - Quote Calculator.xlsx`. The second holds the questions clients answer. The formulas are in `src/components/quoteEstimate.js`, and `src/components/quoteAnswers.js` turns answers into Quote Calculator inputs. After changing prices or questions, rebuild the client Excel workbook as described in `scripts/client-workbook/README.md`.
+- **`src/data/assessmentQuestions.js`**: the Tax Complexity Assessment on the Pricing page. Clients answer its questions and see which of the four individual tiers in `pricing.js` they appear to fall under, with the reasons, a link to book a consultation and a note that it is not a quote. It shows no prices. Each answer names the tier it points to; the result is the highest one. To move a situation to another tier, change its `tier` there.
+- **`src/data/quoteCalculator.js`** and **`src/data/quoteQuestions.js`**: the fee estimator (`src/components/QuoteCalculator.jsx`), which the website no longer shows. It stays in the project because the client Excel workbook is built from these files. To show it on the Pricing page again, use it in place of `ComplexityAssessment` in `src/pages/TaxSeasonPricing.jsx`; it then puts its form prices in the page. The first holds the prices and rates, which must match `Pricing 2027 - Quote Calculator.xlsx`. The second holds the questions clients answer. The formulas are in `src/components/quoteEstimate.js`, and `src/components/quoteAnswers.js` turns answers into Quote Calculator inputs. After changing prices or questions, rebuild the client Excel workbook as described in `scripts/client-workbook/README.md`.
 - **`src/data/deadlines.js`**: the tax deadlines counted down in the top bar. Past dates drop off on their own; add the next year's dates before the list runs out.
 - **`src/data/seo.js`**: each page's search title, meta description, keywords, and what shared links show (Open Graph and X), by page address. Canonical URLs are built from `siteUrl` there. `npm run build` writes these into every page's HTML so search engines and link previews see them.
 

@@ -43,6 +43,11 @@ export const links = {
   designer: 'https://miltafs.com/',
 };
 
+// The Financial Calculators section of the Resources page, and its link in the Resources menu,
+// are hidden for now. Set this to true to show them again. Either way the calculator pages stay
+// on the site at their own addresses (src/data/calculators.js lists them).
+export const showFinancialCalculators = false;
+
 // Key facts shown on the Home and About pages.
 export const commitments = [
   { value: '13', unit: '+', label: 'Years of tax preparation experience', short: 'Years of tax experience' },

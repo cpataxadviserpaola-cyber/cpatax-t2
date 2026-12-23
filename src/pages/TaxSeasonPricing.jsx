@@ -1,11 +1,11 @@
 import PageHero from '../components/PageHero.jsx';
 import CtaSection from '../components/CtaSection.jsx';
-import QuoteCalculator from '../components/QuoteCalculator.jsx';
+import ComplexityAssessment from '../components/ComplexityAssessment.jsx';
 import { TaxSeasonPricingContent } from '../components/TaxSeasonSections.jsx';
 
-// The fee estimator (src/components/QuoteCalculator.jsx) is hidden for now. Set this to true
-// to show it again, below the pricing guide.
-const showFeeEstimator = false;
+// Below the pricing guide, the Tax Complexity Assessment tells clients which tier they appear to
+// fall under, without a price. The fee estimator (src/components/QuoteCalculator.jsx) is not
+// imported here: even unshown, importing it puts its form prices in the page's script.
 
 export default function TaxSeasonPricing() {
   return (
@@ -24,13 +24,11 @@ export default function TaxSeasonPricing() {
           <TaxSeasonPricingContent />
         </div>
       </section>
-      {showFeeEstimator && (
-        <section className="section" id="estimate">
-          <div className="container">
-            <QuoteCalculator />
-          </div>
-        </section>
-      )}
+      <section className="section" id="assessment">
+        <div className="container">
+          <ComplexityAssessment />
+        </div>
+      </section>
       <CtaSection title={<>Questions About <em>Pricing?</em></>} text="Contact us to discuss your situation and the services you need." />
     </div>
   );

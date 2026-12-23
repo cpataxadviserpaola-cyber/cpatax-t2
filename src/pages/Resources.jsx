@@ -4,28 +4,35 @@ import PageHero from '../components/PageHero.jsx';
 import CtaSection from '../components/CtaSection.jsx';
 import { calculatorCategories, calculatorUrl } from '../data/calculators.js';
 import { linkCategories } from '../data/internetLinks.jsx';
+import { showFinancialCalculators } from '../data/site.js';
 
 // Source: cpataxadviser.com/resources.php and the two pages it leads to, word for word: Financial
 // Calculators (calc-section.php, src/data/calculators.js) and Internet Links (links.php,
 // src/data/internetLinks.jsx). Each is a section here, opening with its page's introduction;
 // resources.php's captions are shorter versions of the same two lines. The library shows one
 // category at a time; here each category is on the page, listed in the section's side column.
-// Of the calculators, only the categories rebuilt on this site are shown (`shownCategories`);
-// the others stay in calculators.js, left off the page. A calculator rebuilt on this site (with
-// a `to` in calculators.js) opens here; any other opens on calcxml.com. The page banner's text
-// is written for this site.
+// Of the calculators, only the categories rebuilt on this site are shown
+// (`shownCalculatorCategories`); the others stay in calculators.js, left off the page. A calculator
+// rebuilt on this site (with a `to` in calculators.js) opens here; any other opens on calcxml.com.
+// Of the Internet Links, only the categories in `shownLinkCategories` are shown; the others stay
+// in internetLinks.jsx, left off the page. Add a category's id to show it again. The page banner's
+// text is written for this site.
+// The calculators section is hidden for now (showFinancialCalculators in src/data/site.js), which
+// leaves Internet Links as the page's one section, so the banner speaks of links only and the bar
+// of section links above the page is left out.
 
-const shownCategories = ['paycheck-benefits', 'taxation'];
+const shownCalculatorCategories = ['paycheck-benefits', 'taxation'];
+const shownLinkCategories = ['new-employee-forms', 'government-links'];
 
 const sections = [
-  {
+  showFinancialCalculators && {
     id: 'financial-calculators',
     icon: 'chart',
     title: 'Financial Calculators',
     intro:
       "Please try our wide variety of interactive financial problem solvers. Simply enter your criteria and you'll get your questions answered with dynamic graphs and personalized reports.",
     categories: calculatorCategories
-      .filter((category) => shownCategories.includes(category.id))
+      .filter((category) => shownCalculatorCategories.includes(category.id))
       .map((category) => ({
         id: category.id,
         title: category.title,
@@ -43,35 +50,45 @@ const sections = [
     title: 'Internet Links',
     intro:
       "Finding what you're looking for on the internet can be quite a daunting task. We've made it a little easier by selecting a few of our favorite sites.",
-    categories: linkCategories.map((category) => ({
-      id: category.id,
-      title: category.title,
-      items: category.links,
-    })),
+    categories: linkCategories
+      .filter((category) => shownLinkCategories.includes(category.id))
+      .map((category) => ({
+        id: category.id,
+        title: category.title,
+        items: category.links,
+      })),
   },
-];
+].filter(Boolean);
 
 export default function Resources() {
   return (
     <>
-      <PageHero page="Resources" eyebrow="Resources" title={<>Tools <em>and Links</em></>}>
-        Interactive financial calculators and a few of our favorite websites, in one place.
-      </PageHero>
+      {showFinancialCalculators ? (
+        <PageHero page="Resources" eyebrow="Resources" title={<>Tools <em>and Links</em></>}>
+          Interactive financial calculators and a few of our favorite websites, in one place.
+        </PageHero>
+      ) : (
+        <PageHero page="Resources" eyebrow="Resources" title={<>Helpful <em>Links</em></>}>
+          A few of our favorite websites, in one place.
+        </PageHero>
+      )}
 
-      <nav className="cat-nav" aria-label="Resources">
-        <div className="container">
-          <ul>
-            {sections.map((section) => (
-              <li key={section.id}>
-                <Link to={`#${section.id}`}>
-                  <Icon name={section.icon} />
-                  {section.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
+      {sections.length > 1 && (
+        <nav className="cat-nav" aria-label="Resources">
+          <div className="container">
+            <ul>
+              {sections.map((section) => (
+                <li key={section.id}>
+                  <Link to={`#${section.id}`}>
+                    <Icon name={section.icon} />
+                    {section.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+      )}
 
       {sections.map((section, index) => (
         <section

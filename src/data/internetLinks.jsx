@@ -3,7 +3,8 @@
 // use the sites' current addresses. Left out because the site is gone or now something else: ABC's
 // of Real Estate, Tucows, U.S. News' College Center, National Council of Higher Education and
 // Industry Player; and QuickBooks, which linked to a page of the old site. "help and appraiser" and
-// "a outstanding" are as the library has them. Shown on the Resources page.
+// "a outstanding" are as the library has them. Shown on the Resources page, which lists only the
+// categories named in its `shownLinkCategories`.
 
 const reader = (
   <a href="https://get.adobe.com/reader/" target="_blank" rel="noopener noreferrer">

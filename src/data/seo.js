@@ -65,7 +65,7 @@ export const pages = {
   '/tax-season/pricing': {
     title: 'Tax Preparation Pricing | CPA Tax Adviser',
     description:
-      'Review individual and business tax preparation pricing, fee factors, and download the 2027 pricing guide.',
+      'Review individual and business tax preparation pricing and fee factors, find your tax complexity tier, and download the 2027 pricing guide.',
     keywords: '',
   },
   '/tax-season/toolbox': {
@@ -204,7 +204,7 @@ export const pages = {
   '/resources': {
     title: 'Resources | CPA Tax Adviser',
     description:
-      'Interactive financial calculators for paychecks, benefits, and taxes, plus a few of our favorite websites: forms, government, finance, news, and software.',
+      'A few of our favorite websites, in one place: new employee forms (W-4 and I-9) and government agencies such as the IRS, Social Security, and the SBA.',
     keywords: '',
   },
   '/resources/calculators/bonus-net-after-taxes': {
